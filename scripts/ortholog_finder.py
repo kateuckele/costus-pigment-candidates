@@ -25,6 +25,7 @@ import argparse
 from pathlib import Path
 import yaml
 from collections import defaultdict, namedtuple
+from math import inf
 
 Hit = namedtuple("Hit", "qseqid sseqid pident length evalue bits sstart send sstrand")
 
@@ -69,20 +70,57 @@ def parse_blast_table(tsv_path):
                 continue
     return hits
 
-def choose_best_hits(hits, min_pident, min_align_len, max_evalue):
+def select_hits(hits, min_pident, min_align_len, max_evalue, mode="best", tandem_max_gap_bp=20000, min_primary_len=None):
     """
-    Return best hit per query (lowest evalue, then highest bits) after filtering.
+    Select hits per query according to mode:
+      - "best": single best hit per query (existing behavior)
+      - "cluster": cluster passing hits by scaffold & distance; keep 1 best per cluster
+      - "all": return every passing hit
+    Returns dict: query_id -> list[Hit]
     """
-    by_query = defaultdict(list)
-    for h in hits:
-        if h.pident >= min_pident and h.length >= min_align_len and h.evalue <= max_evalue:
-            by_query[h.qseqid].append(h)
+    # Filter
+    passing = [h for h in hits
+               if h.pident >= min_pident and h.length >= min_align_len and h.evalue <= max_evalue]
 
-    best = {}
-    for q, hs in by_query.items():
-        hs.sort(key=lambda x: (x.evalue, -x.bits, -x.pident, -x.length))
-        best[q] = hs[0]
-    return best  # dict: query_id -> Hit
+    if min_primary_len is not None:
+        passing = [h for h in passing if h.length >= min_primary_len]
+
+    by_query = defaultdict(list)
+    for h in passing:
+        by_query[h.qseqid].append(h)
+
+    out = {}
+    for qid, hs in by_query.items():
+        if mode == "all":
+            out[qid] = sorted(hs, key=hit_key)
+            continue
+
+        if mode == "best":
+            hs_sorted = sorted(hs, key=hit_key)
+            out[qid] = [hs_sorted[0]]
+            continue
+
+        # mode == "cluster"
+        # group by scaffold
+        by_scaf = defaultdict(list)
+        for h in hs:
+            by_scaf[h.sseqid].append(h)
+
+        picked = []
+        for scaf, shs in by_scaf.items():
+            # sort by genomic coordinate to enable clustering
+            shs_sorted = sorted(shs, key=lambda x: (min(x.sstart, x.send), max(x.sstart, x.send)))
+            clusters = cluster_tandem_hits(shs_sorted, tandem_max_gap_bp)
+            # pick best representative per cluster
+            for cl in clusters:
+                best = sorted(cl, key=hit_key)[0]
+                picked.append(best)
+
+        # sort the picked loci in a stable, interpretable order
+        picked.sort(key=lambda x: (x.sseqid, min(x.sstart, x.send)))
+        out[qid] = picked
+
+    return out  # dict[str, list[Hit]]
 
 def safe_region(start, end, pad, chrom_len=None):
     lo = min(start, end) - pad
@@ -101,6 +139,40 @@ def extract_with_gffread(gffread_cmd, genome_fasta, gff3, chrom, start, end, out
     run([gffread_cmd, "-w", nt_out, "-g", genome_fasta, "-r", region, gff3])
     run([gffread_cmd, "-y", aa_out, "-g", genome_fasta, "-r", region, gff3])
     return nt_out, aa_out
+    
+def hit_key(h):
+    # Sort by (better evalue, higher bits, higher pident, longer)
+    return (h.evalue, -h.bits, -h.pident, -h.length)
+    
+def inter_hit_distance(a, b):
+    a_lo, a_hi = min(a.sstart, a.send), max(a.sstart, a.send)
+    b_lo, b_hi = min(b.sstart, b.send), max(b.sstart, b.send)
+    # distance between intervals (0 if overlapping/touching)
+    if b_lo > a_hi:
+        return b_lo - a_hi
+    if a_lo > b_hi:
+        return a_lo - b_hi
+    return 0
+    
+def cluster_tandem_hits(hits, max_gap_bp):
+    """
+    hits: list[Hit] on the same scaffold (sseqid), pre-filtered and sorted by coordinate
+    returns: list[list[Hit]] clusters
+    """
+    clusters = []
+    current = []
+    for h in hits:
+        if not current:
+            current = [h]
+            continue
+        if inter_hit_distance(current[-1], h) <= max_gap_bp:
+            current.append(h)
+        else:
+            clusters.append(current)
+            current = [h]
+    if current:
+        clusters.append(current)
+    return clusters
 
 def main():
     ap = argparse.ArgumentParser()
@@ -110,6 +182,13 @@ def main():
     with open(args.config) as fh:
         cfg = yaml.safe_load(fh)
 
+    sel_cfg = cfg.get("selection", {}) or {}
+    mode = sel_cfg.get("mode", "best").lower()             # "best" | "cluster" | "all"
+    tandem_max_gap_bp = int(sel_cfg.get("tandem_max_gap_bp", 20000))
+    min_primary_len = sel_cfg.get("min_primary_len", None)
+    if min_primary_len is not None:
+        min_primary_len = int(min_primary_len)
+
     blastn_cmd     = cfg.get("tools", {}).get("blastn", "blastn")
     makeblastdb_cmd= cfg.get("tools", {}).get("makeblastdb", "makeblastdb")
     gffread_cmd    = cfg.get("tools", {}).get("gffread", "gffread")
@@ -118,7 +197,7 @@ def main():
     species        = cfg["species"]            # dict of species with genome/gff/db_prefix
     outdir         = Path(cfg.get("outdir", "results/orthologs"))
     ensure_dir(outdir)
-
+    
     # BLAST params
     evalue_thresh  = float(cfg.get("filters", {}).get("max_evalue", 1e-10))
     min_pident     = float(cfg.get("filters", {}).get("min_pident", 50.0))
@@ -162,7 +241,11 @@ def main():
     summary_rows = []
     for sp_name, qname, tbl_path in blast_tables:
         hits = parse_blast_table(tbl_path)
-        best = choose_best_hits(hits, min_pident, min_align_len, evalue_thresh)
+        selected = select_hits(
+            hits, min_pident, min_align_len, evalue_thresh,
+            mode=mode, tandem_max_gap_bp=tandem_max_gap_bp, min_primary_len=min_primary_len
+        )
+
         meta = species[sp_name]
         genome = meta["genome_fasta"]
         gff3   = meta["gff3"]
@@ -171,41 +254,47 @@ def main():
         ensure_dir(sp_outdir)
 
         if not keep_tables:
-            # move or delete tables if desired; for now leave them
             pass
 
-        if len(best) == 0:
+        if len(selected) == 0:
             print(f"[WARN] No passing hits for {qname} in {sp_name}")
             continue
 
-        for qid, h in best.items():
-            # Compute region (strand-aware; pad)
-            start, end = safe_region(h.sstart, h.send, pad_bp)
-            out_prefix = sp_outdir / f"{qid}__{h.sseqid}_{start}-{end}"
-            nt_out, aa_out = extract_with_gffread(
-                gffread_cmd=gffread_cmd,
-                genome_fasta=genome,
-                gff3=gff3,
-                chrom=h.sseqid,
-                start=start,
-                end=end,
-                out_prefix=str(out_prefix)
-            )
-            summary_rows.append({
-                "species": sp_name,
-                "query_id": qid,
-                "subject": h.sseqid,
-                "start": start,
-                "end": end,
-                "strand": h.sstrand,
-                "pident": h.pident,
-                "length": h.length,
-                "evalue": h.evalue,
-                "bitscore": h.bits,
-                "nt_fasta": nt_out,
-                "aa_fasta": aa_out,
-                "blast_table": str(tbl_path)
-            })
+        for qid, hit_list in selected.items():
+            for idx, h in enumerate(hit_list, start=1):
+                start, end = safe_region(h.sstart, h.send, pad_bp)
+                tag = f"{qid}__{h.sseqid}_{start}-{end}"
+                if mode != "best":
+                    tag = f"{tag}_copy{idx}"
+                out_prefix = sp_outdir / tag
+
+                nt_out, aa_out = extract_with_gffread(
+                    gffread_cmd=gffread_cmd,
+                    genome_fasta=genome,
+                    gff3=gff3,
+                    chrom=h.sseqid,
+                    start=start,
+                    end=end,
+                    out_prefix=str(out_prefix)
+                )
+                summary_rows.append({
+                    "species": sp_name,
+                    "query_id": qid,
+                    "subject": h.sseqid,
+                    "start": start,
+                    "end": end,
+                    "strand": h.sstrand,
+                    "pident": h.pident,
+                    "length": h.length,
+                    "evalue": h.evalue,
+                    "bitscore": h.bits,
+                    "nt_fasta": nt_out,
+                    "aa_fasta": aa_out,
+                    "blast_table": str(tbl_path),
+                    "selection_mode": mode,
+                    "cluster_gap_bp": tandem_max_gap_bp if mode == "cluster" else "",
+                    "copy_index": idx if mode != "best" else 1
+                })
 
     # 5) write a summary TSV
     import csv

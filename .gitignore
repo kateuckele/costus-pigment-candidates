@@ -8,3 +8,6 @@ data/annotations/*.gff3
 
 # Ignore BLAST databases (blastdb)
 results/blastdb/*
+
+# macOS
+.DS_Store

@@ -40,3 +40,10 @@ region_padding_bp: 1000
 # Keep the raw BLAST tables
 keep_blast_tables: true
 
+# Selection mode to select tandem hits or not
+selection:
+  mode: "all"          # "best" (default), "cluster", or "all"
+  tandem_max_gap_bp: 20000 # max gap (bp) to cluster tandem hits on a scaffold
+  min_primary_len: 150     # CHI hits are ~220 bp; 300 incorrectly dropped all CHI copies
+
+
