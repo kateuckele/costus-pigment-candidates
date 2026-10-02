@@ -6,7 +6,6 @@ tools:
 # Candidate nucleotide FASTAs from C. lasius (one or many)
 queries:
   - data/candidates/C_lasius_C1_transcript.fa
-  - data/candidates/C_lasius_C1_like_transcript.fa
   - data/candidates/C_lasius_CHI1_transcript.fa
   - data/candidates/C_lasius_F3primeH_transcript.fa
   - data/candidates/C_lasius_FLS_transcript.fa
@@ -41,16 +40,27 @@ region_padding_bp: 1000
 # Keep the raw BLAST tables
 keep_blast_tables: true
 
-# Selection mode to select tandem hits or not
+# Selection mode: cluster merges nearby exon HSPs into one locus; keep true
+# tandems (e.g. C1) that are farther apart than tandem_max_gap_bp.
 selection:
-  mode: "all"          # "best" (default), "cluster", or "all"
-  tandem_max_gap_bp: 20000 # max gap (bp) to cluster tandem hits on a scaffold
-  min_primary_len: 150     # CHI hits are ~220 bp; 300 incorrectly dropped all CHI copies
+  mode: "cluster"        # "best", "cluster", or "all"
+  tandem_max_gap_bp: 2000  # join exons (~hundreds of bp); leave C1 copies (~15–26 kb) separate
+  min_primary_len: 150     # CHI exon HSPs are ~220 bp
 
-# Drop off-synteny / cross-mapping copies from ortholog_summary.tsv
+# Drop off-synteny / lower-identity paralogs from ortholog_summary.tsv
+# (QTL-linked contigs: allenii Chr6, brac scf7180000071789, pulv CM050442.1)
 summary_filters:
-  - query_id: g18077.t1
-    exclude_copy_indices: [4]   # divergent CHI paralog on other scaffolds/chromosomes
+  - query_id: g18077.t1  # CHI1
+    exclude_subjects:
+      - "Chr9"                     # ~88% allenii
+      - "lcl|scf7180000053953"     # ~87% bracteatus
+      - "CM050445.1"               # ~87% pulverulentus
+  - query_id: g18122.t1  # F3'H
+    exclude_subjects:
+      - "Chr9"                     # ~84% allenii
+      - "lcl|scf7180000052335"     # ~84% bracteatus
+      - "lcl|scf7180000058111"     # partial/off-scaffold bracteatus hit
+      - "CM050445.1"               # ~84% pulverulentus
 
 # Multi-copy amino-acid FASTA genes (see scripts/build_multicopy_fastas.py)
 multicopy_genes:

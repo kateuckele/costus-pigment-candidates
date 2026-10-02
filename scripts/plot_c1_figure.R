@@ -50,15 +50,16 @@ for (col in seq_along(ref_aln)) {
   }
 }
 
+# Tip IDs must match sanitized IQ-TREE labels in C1_aligned.fa / C1_tree.treefile
 tip_labels <- c(
   "g18066_t1_lasius.lasius" = "C. lasius (1\u00d7)",
-  "SRR18516550_villosissimus_C1.lasius_consensus.villosissimus" = "C. villosissimus (1\u00d7)",
-  "alle_patch_C1_Chr6_copy1_t1.allenii.copy1" = "C. allenii copy 1",
-  "alle_patch_C1_Chr6_copy2_t1.allenii.copy2" = "C. allenii copy 2",
-  "alle_patch_C1_Chr6_copy3_t1.allenii.copy3" = "C. allenii copy 3",
-  "g26970_t1.bracteatus.copy1" = "C. bracteatus copy 1",
-  "g26968_t1.bracteatus.copy2" = "C. bracteatus copy 2",
-  "g26969_t1.bracteatus.copy3" = "C. bracteatus copy 3",
+  "SRR18516550_villosissimus_C1_lasius_consensus.villosissimus.copy1" = "C. villosissimus (1\u00d7)",
+  "alle_patch_C1_Chr6_copy3_t1.allenii.copy1" = "C. allenii copy 1",
+  "alle_patch_C1_Chr6_copy1_t1.allenii.copy2" = "C. allenii copy 2",
+  "alle_patch_C1_Chr6_copy2_t1.allenii.copy3" = "C. allenii copy 3",
+  "g26968_t1.bracteatus.copy1" = "C. bracteatus copy 1",
+  "g26969_t1.bracteatus.copy2" = "C. bracteatus copy 2",
+  "g26970_t1.bracteatus.copy3" = "C. bracteatus copy 3",
   "g16951_t1.pulverulentus.copy1" = "C. pulverulentus (1\u00d7)"
 )
 
@@ -104,16 +105,16 @@ classify_state <- function(residue, las_res, brac_res, pulv_res) {
 pulv_id <- grep("pulverulentus", names(aln), value = TRUE)[1]
 pulv_residues <- sapply(sites$aa, function(a) residue_at(pulv_id, a))
 
-# publication row order (top -> bottom); vill on block chart only (not in IQ-TREE)
+# publication row order (top -> bottom)
 block_tip_labels <- c(
   "g18066_t1_lasius.lasius",
-  "SRR18516550_villosissimus_C1.lasius_consensus.villosissimus",
-  "alle_patch_C1_Chr6_copy1_t1.allenii.copy1",
-  "alle_patch_C1_Chr6_copy2_t1.allenii.copy2",
-  "alle_patch_C1_Chr6_copy3_t1.allenii.copy3",
-  "g26970_t1.bracteatus.copy1",
-  "g26968_t1.bracteatus.copy2",
-  "g26969_t1.bracteatus.copy3",
+  "SRR18516550_villosissimus_C1_lasius_consensus.villosissimus.copy1",
+  "alle_patch_C1_Chr6_copy3_t1.allenii.copy1",
+  "alle_patch_C1_Chr6_copy1_t1.allenii.copy2",
+  "alle_patch_C1_Chr6_copy2_t1.allenii.copy3",
+  "g26968_t1.bracteatus.copy1",
+  "g26969_t1.bracteatus.copy2",
+  "g26970_t1.bracteatus.copy3",
   "g16951_t1.pulverulentus.copy1"
 )
 block_rows <- do.call(

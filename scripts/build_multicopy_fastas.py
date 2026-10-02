@@ -159,12 +159,21 @@ def apply_summary_filters(rows: list[dict], cfg: dict) -> list[dict]:
     rows = [r for r in rows if r.get("source", "blast") != "liftoff"]
     for filt in cfg.get("summary_filters", []):
         qid = filt.get("query_id")
+        if not qid:
+            continue
         bad_copies = {str(x) for x in filt.get("exclude_copy_indices", [])}
-        if not qid or not bad_copies:
+        bad_subjects = {str(x) for x in filt.get("exclude_subjects", [])}
+        if not bad_copies and not bad_subjects:
             continue
         rows = [
             r for r in rows
-            if not (r["query_id"] == qid and str(r.get("copy_index", "")) in bad_copies)
+            if not (
+                r["query_id"] == qid
+                and (
+                    (bad_copies and str(r.get("copy_index", "")) in bad_copies)
+                    or (bad_subjects and str(r.get("subject", "")) in bad_subjects)
+                )
+            )
         ]
     return rows
 
