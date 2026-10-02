@@ -189,9 +189,9 @@ def main():
     if min_primary_len is not None:
         min_primary_len = int(min_primary_len)
 
-    blastn_cmd     = cfg.get("tools", {}).get("blastn", "blastn")
-    makeblastdb_cmd= cfg.get("tools", {}).get("makeblastdb", "makeblastdb")
-    gffread_cmd    = cfg.get("tools", {}).get("gffread", "gffread")
+    blastn_cmd     = os.path.expanduser(cfg.get("tools", {}).get("blastn", "blastn"))
+    makeblastdb_cmd= os.path.expanduser(cfg.get("tools", {}).get("makeblastdb", "makeblastdb"))
+    gffread_cmd    = os.path.expanduser(cfg.get("tools", {}).get("gffread", "gffread"))
 
     queries        = cfg["queries"]            # list of FASTA paths for candidate genes (lasius)
     species        = cfg["species"]            # dict of species with genome/gff/db_prefix
@@ -296,11 +296,30 @@ def main():
                     "copy_index": idx if mode != "best" else 1
                 })
 
+    # Apply optional per-query copy exclusions (e.g. CHI off-synteny paralog)
+    for filt in cfg.get("summary_filters", []):
+        qid = filt.get("query_id")
+        bad_copies = {str(x) for x in filt.get("exclude_copy_indices", [])}
+        if not qid or not bad_copies:
+            continue
+        before = len(summary_rows)
+        summary_rows = [
+            r for r in summary_rows
+            if not (r["query_id"] == qid and str(r.get("copy_index", "")) in bad_copies)
+        ]
+        dropped = before - len(summary_rows)
+        if dropped:
+            print(f"[FILTER] Dropped {dropped} row(s) for {qid} copy in {bad_copies}")
+
     # 5) write a summary TSV
     import csv
     summary_path = outdir / "ortholog_summary.tsv"
     if summary_rows:
+        for row in summary_rows:
+            row.setdefault("source", "blast")
         keys = list(summary_rows[0].keys())
+        if "source" not in keys:
+            keys.append("source")
         with open(summary_path, "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=keys, delimiter="\t")
             w.writeheader()

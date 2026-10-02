@@ -14,20 +14,21 @@ To do this, I extracted and translated transcripts from the *C. lasius* QTL regi
 
 ```
 costus-pigment-candidates/
-├── data/               # Input datasets (genome annotation, candidate lists, references)
-├── scripts/            # Python, bash, and R scripts used in analyses
-├── results/            # Outputs (see below)
-├── config/             # Configuration files (paths, tool settings)
-└── README.md           # Project documentation (this file)
+├── data/                 # Candidates, MYB notes, csq GFF bundle (genomes/annotations gitignored)
+├── config/               # Ortholog + pigment-trio sample tables
+├── configs/              # YAML for ortholog_finder
+├── scripts/              # Ortholog / figure / local analysis scripts
+│   └── hpc/              # Archival WGS calling (Hummingbird); not needed for trees
+├── results/
+│   ├── pigment_hits/     # BLAST pigment filters
+│   ├── orthologs/        # Cross-species ortholog FASTAs
+│   ├── alignments+trees/ # MAFFT + IQ-TREE products, C1 summaries
+│   ├── variants_pigment_trio/  # Committed trio VCFs + consensus (no BAMs)
+│   └── targets/          # Candidate BED intervals for WGS targets
+└── WGS_README.md         # How trio VCFs were produced on HPC
 ```
 
-### Results directory
-- pigment_hits/ - Filtered candidate gene hits from BLAST.
-- blast_tables/ - Raw BLAST results in tabular format.
-- blastdb/ - Local BLAST databases built from reference sequences.
-- orthologs/ - Ortholog groupings of candidate genes.
-- alignments+trees/ - Multiple sequence alignments and phylogenetic trees.
-- transcripts/ - Extracted transcript sequences for candidate genes.
+**Design:** comparative ortholog work is the primary, laptop-friendly track. WGS was run on the cluster; this repo keeps the **scripts + small derived callsets**, not BAMs or FASTQs.
 
 ---
 ## Data Sources
@@ -59,6 +60,11 @@ All reference genomes and annotations used in this analysis were obtained from p
     - File used: `Genomes/GCA_027562315.1_ASM2756231v1_genomic.fna`  
   - Annotation: [OSF repository](https://osf.io/2ap4k/files/osfstorage?view_only=6b8f5ff7d2ae499b871e1b1fb6fe6219)  
     - File used: `Annotations/Pulv_annotation.gff3`
+
+---
+## WGS products (pigment trio)
+
+Committed callsets for three SRA accessions (*lasius*, *bracteatus*, *villosissimus*) are in `results/variants_pigment_trio/`. Use these for C1 genotype/consensus helpers; do not expect to map or call from a GitHub clone. HPC re-run instructions: **[WGS_README.md](WGS_README.md)**.
 
 ---
 ## Dependencies

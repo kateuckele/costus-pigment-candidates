@@ -1,0 +1,11 @@
+##patch-blast CHI1 query=g18077.t1 copy=1
+Chr6	exonerate:protein2genome:local	gene	3876478	3877435	.	+	.	ID=alle_patch_CHI1_Chr6_copy1;Name=CHI1;patch_source=blast_exonerate;query_id=g18077.t1;copy_index=1
+Chr6	exonerate:protein2genome:local	transcript	3876478	3877435	.	+	.	ID=alle_patch_CHI1_Chr6_copy1.t1;Parent=alle_patch_CHI1_Chr6_copy1
+Chr6	exonerate:protein2genome:local	exon	3876478	3876715	.	+	.	ID=alle_patch_CHI1_Chr6_copy1.exon1;Parent=alle_patch_CHI1_Chr6_copy1.t1;gene_id=alle_patch_CHI1_Chr6_copy1;transcript_id=alle_patch_CHI1_Chr6_copy1.t1
+Chr6	exonerate:protein2genome:local	CDS	3876478	3876715	.	+	.	ID=alle_patch_CHI1_Chr6_copy1.exon1.cds;Parent=alle_patch_CHI1_Chr6_copy1.t1;gene_id=alle_patch_CHI1_Chr6_copy1;transcript_id=alle_patch_CHI1_Chr6_copy1.t1
+Chr6	exonerate:protein2genome:local	exon	3876799	3877019	.	+	.	ID=alle_patch_CHI1_Chr6_copy1.exon2;Parent=alle_patch_CHI1_Chr6_copy1.t1;gene_id=alle_patch_CHI1_Chr6_copy1;transcript_id=alle_patch_CHI1_Chr6_copy1.t1
+Chr6	exonerate:protein2genome:local	CDS	3876799	3877019	.	+	.	ID=alle_patch_CHI1_Chr6_copy1.exon2.cds;Parent=alle_patch_CHI1_Chr6_copy1.t1;gene_id=alle_patch_CHI1_Chr6_copy1;transcript_id=alle_patch_CHI1_Chr6_copy1.t1
+Chr6	exonerate:protein2genome:local	exon	3877220	3877435	.	+	.	ID=alle_patch_CHI1_Chr6_copy1.exon3;Parent=alle_patch_CHI1_Chr6_copy1.t1;gene_id=alle_patch_CHI1_Chr6_copy1;transcript_id=alle_patch_CHI1_Chr6_copy1.t1
+Chr6	exonerate:protein2genome:local	CDS	3877220	3877435	.	+	.	ID=alle_patch_CHI1_Chr6_copy1.exon3.cds;Parent=alle_patch_CHI1_Chr6_copy1.t1;gene_id=alle_patch_CHI1_Chr6_copy1;transcript_id=alle_patch_CHI1_Chr6_copy1.t1
+Chr6	exonerate:protein2genome:local	start_codon	3876478	3876480	.	+	0	ID=alle_patch_CHI1_Chr6_copy1.start;Parent=alle_patch_CHI1_Chr6_copy1.t1
+Chr6	exonerate:protein2genome:local	stop_codon	3877433	3877435	.	+	0	ID=alle_patch_CHI1_Chr6_copy1.stop;Parent=alle_patch_CHI1_Chr6_copy1.t1

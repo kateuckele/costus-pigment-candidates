@@ -1,0 +1,4 @@
+sample_id	species	assay	platform	read1	read2	long_reads	bam	genome_size_bp	phenotype	notes
+SRR18516535	Costus_lasius	WGS	ILLUMINA			/hb/scratch/kuckele/candidate_color_loci/bams/SRR18516535/SRR18516535.lasius_genome.sorted.markdup.bam	1000000000	lost_floral_anthocyanin	Pigment trio: lasius (yellow flower/bract). BAMs on HPC only.
+SRR18516557	Costus_bracteatus	WGS	ILLUMINA			/hb/scratch/kuckele/candidate_color_loci/bams/SRR18516557/SRR18516557.lasius_genome.sorted.markdup.bam	1000000000	pigmented_nectar_guides	Pigment trio: bracteatus reference pigmentation. BAMs on HPC only.
+SRR18516550	Costus_villosissimus	WGS	ILLUMINA			/hb/scratch/kuckele/candidate_color_loci/bams/SRR18516550/SRR18516550.lasius_genome.sorted.markdup.bam	1000000000	lost_floral_anthocyanin	Pigment trio: villosissimus (no genome; mapped to lasius). BAMs on HPC only.

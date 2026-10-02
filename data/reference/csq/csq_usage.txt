@@ -1,0 +1,27 @@
+bcftools csq input bundle
+Generated: 2026-07-17T18:32:42Z
+
+What fix_gff_for_csq.sh changed
+  1. Added biotype=protein_coding to transcript rows missing biotype
+  2. Lowercased GFF seqid column (col 1) for csq/FASTA compatibility
+  3. Wrote contig rename map for VCF harmonization
+  4. Filtered GFF to lasius candidate genes listed in /Users/kathrynuckele/Dropbox/Costus/genetic_mapping_Clasius_Cbracteatus/candidate_genes/analysis/config/candidate_loci.tsv
+  5. FASTA not reheadered; run this script with --write-fasta before csq
+
+Files
+  GFF:         /Users/kathrynuckele/Dropbox/Costus/genetic_mapping_Clasius_Cbracteatus/candidate_genes/analysis/reference/csq/candidate_genes.csq.gff3
+  Rename map:  /Users/kathrynuckele/Dropbox/Costus/genetic_mapping_Clasius_Cbracteatus/candidate_genes/analysis/reference/csq/contig_rename_map.tsv
+  FASTA:       /Users/kathrynuckele/Dropbox/Costus/genetic_mapping_Clasius_Cbracteatus/candidate_genes/lasius_candidates/C.lasius_genome_NCBI.fasta (reheader with --write-fasta, or use region extraction)
+
+Example workflow
+  # Rename VCF contigs to lowercase
+  bcftools annotate --rename-chrs /Users/kathrynuckele/Dropbox/Costus/genetic_mapping_Clasius_Cbracteatus/candidate_genes/analysis/reference/csq/contig_rename_map.tsv input.vcf.gz -Oz -o input.lc.vcf.gz
+  bcftools index -t input.lc.vcf.gz
+
+  # Annotate (note INFO field is BCSQ in bcftools 1.21+)
+  bcftools csq -f <lowercase.fasta> -g /Users/kathrynuckele/Dropbox/Costus/genetic_mapping_Clasius_Cbracteatus/candidate_genes/analysis/reference/csq/candidate_genes.csq.gff3 -Oz -o input.csq.vcf.gz input.lc.vcf.gz
+  bcftools query -f '[%CHROM:%POS %REF>%ALT] %INFO/BCSQ\n' input.csq.vcf.gz | head
+
+Query synonymous / nonsynonymous sites
+  bcftools query -f '[%CHROM:%POS %REF>%ALT] %INFO/BCSQ\n' input.csq.vcf.gz \
+    | grep -E 'synonymous|missense|stop'

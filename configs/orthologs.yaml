@@ -1,11 +1,12 @@
 tools:
-  blastn: blastn
-  makeblastdb: makeblastdb
+  blastn: ~/miniconda3/envs/blast/bin/blastn
+  makeblastdb: ~/miniconda3/envs/blast/bin/makeblastdb
   gffread: /Users/kathrynuckele/Documents/gffread/gffread
 
 # Candidate nucleotide FASTAs from C. lasius (one or many)
 queries:
   - data/candidates/C_lasius_C1_transcript.fa
+  - data/candidates/C_lasius_C1_like_transcript.fa
   - data/candidates/C_lasius_CHI1_transcript.fa
   - data/candidates/C_lasius_F3primeH_transcript.fa
   - data/candidates/C_lasius_FLS_transcript.fa
@@ -14,7 +15,7 @@ queries:
 species:
   "Costus allenii":
     genome_fasta: data/genomes/Costus_allenii.fasta
-    gff3:         data/annotations/Allenii_annotation.gff3
+    gff3:         data/annotations/Allenii_annotation.patched.gff3
     db_prefix:    results/blastdb/alle_genome_db
   "Costus bracteatus":
     genome_fasta: data/genomes/Costus_bracteatus.fasta
@@ -45,5 +46,29 @@ selection:
   mode: "all"          # "best" (default), "cluster", or "all"
   tandem_max_gap_bp: 20000 # max gap (bp) to cluster tandem hits on a scaffold
   min_primary_len: 150     # CHI hits are ~220 bp; 300 incorrectly dropped all CHI copies
+
+# Drop off-synteny / cross-mapping copies from ortholog_summary.tsv
+summary_filters:
+  - query_id: g18077.t1
+    exclude_copy_indices: [4]   # divergent CHI paralog on other scaffolds/chromosomes
+
+# Multi-copy amino-acid FASTA genes (see scripts/build_multicopy_fastas.py)
+multicopy_genes:
+  C1:
+    query_id: g18066.t1
+    lasius_query: data/candidates/C_lasius_C1_transcript.fa
+    min_orf_aa: 180
+  CHI1:
+    query_id: g18077.t1
+    lasius_query: data/candidates/C_lasius_CHI1_transcript.fa
+    min_orf_aa: 150
+  FLS:
+    query_id: g18085.t1
+    lasius_query: data/candidates/C_lasius_FLS_transcript.fa
+    min_orf_aa: 180
+  F3primeH:
+    query_id: g18122.t1
+    lasius_query: data/candidates/C_lasius_F3primeH_transcript.fa
+    min_orf_aa: 180
 
 

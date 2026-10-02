@@ -1,0 +1,9 @@
+##patch-blast F3primeH query=g18122.t1 copy=2
+Chr6	exonerate:protein2genome:local	gene	4403957	4405836	.	-	.	ID=alle_patch_F3primeH_Chr6_copy2;Name=F3primeH;patch_source=blast_exonerate;query_id=g18122.t1;copy_index=2
+Chr6	exonerate:protein2genome:local	transcript	4403957	4405836	.	-	.	ID=alle_patch_F3primeH_Chr6_copy2.t1;Parent=alle_patch_F3primeH_Chr6_copy2
+Chr6	exonerate:protein2genome:local	exon	4403957	4404553	.	-	.	ID=alle_patch_F3primeH_Chr6_copy2.exon1;Parent=alle_patch_F3primeH_Chr6_copy2.t1;gene_id=alle_patch_F3primeH_Chr6_copy2;transcript_id=alle_patch_F3primeH_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	CDS	4403957	4404553	.	-	.	ID=alle_patch_F3primeH_Chr6_copy2.exon1.cds;Parent=alle_patch_F3primeH_Chr6_copy2.t1;gene_id=alle_patch_F3primeH_Chr6_copy2;transcript_id=alle_patch_F3primeH_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	exon	4404907	4405836	.	-	.	ID=alle_patch_F3primeH_Chr6_copy2.exon2;Parent=alle_patch_F3primeH_Chr6_copy2.t1;gene_id=alle_patch_F3primeH_Chr6_copy2;transcript_id=alle_patch_F3primeH_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	CDS	4404907	4405836	.	-	.	ID=alle_patch_F3primeH_Chr6_copy2.exon2.cds;Parent=alle_patch_F3primeH_Chr6_copy2.t1;gene_id=alle_patch_F3primeH_Chr6_copy2;transcript_id=alle_patch_F3primeH_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	start_codon	4405834	4405836	.	-	0	ID=alle_patch_F3primeH_Chr6_copy2.start;Parent=alle_patch_F3primeH_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	stop_codon	4403957	4403959	.	-	0	ID=alle_patch_F3primeH_Chr6_copy2.stop;Parent=alle_patch_F3primeH_Chr6_copy2.t1

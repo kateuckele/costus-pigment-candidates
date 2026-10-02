@@ -1,0 +1,48 @@
+# Targeted Exonerate annotations for Costus allenii BLAST hit regions
+# (regions lacking native/Liftoff models at the syntenic pigment loci)
+
+tools:
+  exonerate: ~/miniconda3/envs/blast/bin/exonerate
+  gffread: /Users/kathrynuckele/Documents/gffread/gffread
+
+genome_fasta: data/genomes/Costus_allenii.fasta
+source_gff: data/annotations/Allenii_annotation.gff3
+patched_gff: data/annotations/Allenii_annotation.patched.gff3
+backup_gff: data/annotations/Allenii_annotation.gff3.bak
+
+ortholog_summary: results/orthologs/ortholog_summary.tsv
+outdir: results/annotations/allenii_blast_patch
+
+# Extra padding beyond ortholog_summary coordinates (already padded 1 kb)
+extra_padding_bp: 2000
+exonerate_min_percent: 75
+
+# Query protein per lasius candidate query_id.
+# Use brac native gffread protein when brac BRAKER models overlap BLAST;
+# use lasius protein when brac cannot distinguish paralogs (C1-like).
+queries:
+  g18066.t1:
+    gene_name: C1
+    source: brac
+    protein_fasta: results/orthologs/Costus_bracteatus/C_lasius_C1_transcript/g18066.t1__lcl|scf7180000071789_279827-282463_copy1_translated.fa
+    note: brac g26970.t1 native BRAKER model (300 aa R2R3-MYB)
+  g18067.t1:
+    gene_name: C1-like
+    source: lasius
+    transcript_fasta: data/candidates/C_lasius_C1_like_transcript.fa
+    note: lasius C1-like protein; brac native maps same C1 cluster (g26970)
+  g18077.t1:
+    gene_name: CHI1
+    source: brac
+    protein_fasta: results/orthologs/Costus_bracteatus/C_lasius_CHI1_transcript/g18077.t1__lcl|scf7180000071789_380193-382431_copy1_translated.fa
+    note: brac g26979.t1 native CHI (225 aa)
+  g18085.t1:
+    gene_name: FLS
+    source: brac
+    protein_fasta: results/orthologs/Costus_bracteatus/C_lasius_FLS_transcript/g18085.t1__lcl|scf7180000071789_445150-447664_copy1_translated.fa
+    note: brac g26986.t1 native FLS
+  g18122.t1:
+    gene_name: F3primeH
+    source: brac
+    protein_fasta: results/orthologs/Costus_bracteatus/C_lasius_F3primeH_transcript/g18122.t1__lcl|scf7180000071789_870313-873249_copy1_translated.fa
+    note: brac g27019.t1 native F3primeH (longest Chr6 copy)

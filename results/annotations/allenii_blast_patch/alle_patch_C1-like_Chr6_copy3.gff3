@@ -1,0 +1,11 @@
+##patch-blast C1-like query=g18067.t1 copy=3
+Chr6	exonerate:protein2genome:local	gene	3721794	3724528	.	-	.	ID=alle_patch_C1-like_Chr6_copy3;Name=C1-like;patch_source=blast_exonerate;query_id=g18067.t1;copy_index=3
+Chr6	exonerate:protein2genome:local	transcript	3721794	3724528	.	-	.	ID=alle_patch_C1-like_Chr6_copy3.t1;Parent=alle_patch_C1-like_Chr6_copy3
+Chr6	exonerate:protein2genome:local	exon	3721794	3722431	.	-	.	ID=alle_patch_C1-like_Chr6_copy3.exon1;Parent=alle_patch_C1-like_Chr6_copy3.t1;gene_id=alle_patch_C1-like_Chr6_copy3;transcript_id=alle_patch_C1-like_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	CDS	3721794	3722431	.	-	.	ID=alle_patch_C1-like_Chr6_copy3.exon1.cds;Parent=alle_patch_C1-like_Chr6_copy3.t1;gene_id=alle_patch_C1-like_Chr6_copy3;transcript_id=alle_patch_C1-like_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	exon	3723432	3723561	.	-	.	ID=alle_patch_C1-like_Chr6_copy3.exon2;Parent=alle_patch_C1-like_Chr6_copy3.t1;gene_id=alle_patch_C1-like_Chr6_copy3;transcript_id=alle_patch_C1-like_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	CDS	3723432	3723561	.	-	.	ID=alle_patch_C1-like_Chr6_copy3.exon2.cds;Parent=alle_patch_C1-like_Chr6_copy3.t1;gene_id=alle_patch_C1-like_Chr6_copy3;transcript_id=alle_patch_C1-like_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	exon	3724393	3724528	.	-	.	ID=alle_patch_C1-like_Chr6_copy3.exon3;Parent=alle_patch_C1-like_Chr6_copy3.t1;gene_id=alle_patch_C1-like_Chr6_copy3;transcript_id=alle_patch_C1-like_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	CDS	3724393	3724528	.	-	.	ID=alle_patch_C1-like_Chr6_copy3.exon3.cds;Parent=alle_patch_C1-like_Chr6_copy3.t1;gene_id=alle_patch_C1-like_Chr6_copy3;transcript_id=alle_patch_C1-like_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	start_codon	3724526	3724528	.	-	0	ID=alle_patch_C1-like_Chr6_copy3.start;Parent=alle_patch_C1-like_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	stop_codon	3721794	3721796	.	-	0	ID=alle_patch_C1-like_Chr6_copy3.stop;Parent=alle_patch_C1-like_Chr6_copy3.t1

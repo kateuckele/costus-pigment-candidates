@@ -1,0 +1,22 @@
+Allenii BLAST-region Exonerate patch report
+Source GFF: data/annotations/Allenii_annotation.gff3
+Patched GFF: data/annotations/Allenii_annotation.patched.gff3
+
+gene       query        region                       copy   query_src aa_len status
+-----------------------------------------------------------------------------------------------
+C1         g18066.t1    Chr6:3718791-3725431      3      brac     301    OK MVKAQTKKATAALNRGAWTPEEDKKLVECV
+C1         g18066.t1    Chr6:3747862-3754502      1      brac     301    OK MVKAQTKKATAALNRGAWTPEEDKKLVEGV
+C1         g18066.t1    Chr6:3765777-3772417      2      brac     301    OK MVKAQTKKATAALNRGAWTPEEDKKLVECV
+C1-like    g18067.t1    Chr6:3718791-3725431      3      lasius   301    OK MVKAQTKKATAALNRGAWTPEEDKKLVECV
+C1-like    g18067.t1    Chr6:3747862-3754502      1      lasius   301    OK MVKAQTKKATAALNRGAWTPEEDKKLVEGV
+C1-like    g18067.t1    Chr6:3765777-3772417      2      lasius   301    OK MVKAQTKKATAALNRGAWTPEEDKKLVECV
+CHI1       g18077.t1    Chr6:3873478-3879716      1      brac     225    OK MEVEGVAFPPLVTPPGSSTSLSLAGAGVRG
+CHI1       g18077.t1    Chr6:3873798-3880019      2      brac     225    OK MEVEGVAFPPLVTPPGSSTSLSLAGAGVRG
+CHI1       g18077.t1    Chr6:3874220-3880438      3      brac     225    OK MEVEGVAFPPLVTPPGSSTSLSLAGAGVRG
+FLS        g18085.t1    Chr6:3951888-3958146      3      brac     369    OK MASLQAEWPEPVVSVQSLSDGGSTTIPSRY
+FLS        g18085.t1    Chr6:3952233-3958583      2      brac     369    OK MASLQAEWPEPVVSVQSLSDGGSTTIPSRY
+FLS        g18085.t1    Chr6:3952647-3959161      1      brac     369    OK MASLQAEWPEPVVSVQSLSDGGSTTIPSRY
+F3primeH   g18122.t1    Chr6:4400954-4407554      2      brac     509    OK MWPPDADAAPLLFPLLPRATLSPILFVALV
+F3primeH   g18122.t1    Chr6:4401900-4408836      1      brac     509    OK MWPPDADAAPLLFPLLPRATLSPILFVALV
+F3primeH   g18122.t1    Chr9:113882598-113889198    4      brac     509    OK MSPPDADTASLFLLLLPRAALSPILAVALI
+F3primeH   g18122.t1    Chr9:113883529-113890465    3      brac     509    OK MSPPDADTASLFLLLLPRAALSPILAVALI

@@ -1,0 +1,34 @@
+aa_pos	lasius	vill	alle_c1	alle_c2	alle_c3	brac_c1	brac_c2	brac_c3	pulv	las_brac_fixed	variant_class	note
+12	A	A	A	A	A	A	A	A	T	no	outgroup	pulv A12T; N-term outgroup only
+29	C	C	G	C	C	C	C	C	C	no	mixed	alle_c1 unique G29C; copies 2-3 match las/brac
+37	N	N	K	K	N	K	K	K	K	yes	mixed	N37K; las/brac fixed (R2)
+48	E	K	K	K	K	K	K	K	K	yes	brac-like	E48K; las/brac fixed (R2); lasius WGS also K (SRR18516535)
+115	R	R	R	R	R	S	S	S	S	yes	las-like	R115S; las/brac fixed (R3)
+122	N	D	N	N	D	D	D	D	D	yes	mixed	N122D; las/brac fixed (C-term)
+126	K	N	K	K	K	K	K	K	K	no	vill-unique	vill K126N; vill WGS 1/1 (SRR18516550); not las/brac dimorphic
+135	C	C	C	C	C	C	G	G	C	no	brac-copy	brac_c2/c3 C135G; brac_c1 matches lasius
+136	Q	H	Q	Q	H	H	H	H	Q	yes	mixed	Q136H; las/brac fixed (C-term)
+152	R	R	R	R	R	R	R	R	C	no	outgroup	pulv R152C; outgroup only
+154	L	L	L	L	H	L	L	L	L	no	mixed	alle_c3 unique H154L
+172	V	V	V	V	V	I	V	V	V	yes	las-like	brac_c1 unique I172V; las/brac fixed
+180	N	N	N	N	N	N	N	N	S	no	outgroup	pulv N180S; outgroup only
+183	T	T	T	T	T	T	T	T	S	no	outgroup	pulv T183S; outgroup only
+192	V	V	G	G	G	V	V	V	V	no	allenii	allenii copies 1-3 shared V192G
+202	M	T	M	M	M	M	M	M	M	no	vill-unique	vill M202T; vill WGS 1/1 (SRR18516550)
+214	H	H	H	H	H	P	P	P	H	yes	las-like	H214P; las/brac fixed (C-term)
+227	E	G	G	G	G	G	G	G	E	yes	brac-like	E227G; las/brac fixed (C-term)
+228	T	A	A	A	A	A	A	A	A	yes	brac-like	T228A; las/brac fixed (C-term); lasius WGS also A (SRR18516535)
+244	S	R	R	R	R	R	R	R	R	yes	brac-like	S244R; las/brac fixed (C-term)
+260	D	E	D	D	D	D	D	D	D	no	vill-unique	vill D260E; vill WGS 1/1 (SRR18516550)
+277	W	W	W	W	W	W	W	W	C	no	outgroup	pulv W277C; C-term linker; DELAPWALL motif otherwise conserved
+
+copy	variant_class	L_alleles	B_alleles	pct_brac_like	ML_dist_to_brac_c1	notes
+lasius	lasius-like	10	0	0%	0.207	reference; sister to allenii clade
+vill	brac-biased mosaic	4	6	60%	—	WGS consensus at lasius C1 locus (SRR18516550); anth−; extra vill-only sites 126N 202T 260E
+allenii_c1	mosaic	5	5	50%	0.147	copies 1-2 nearly identical; E48K brac-like; shared V192G
+allenii_c2	mosaic	5	5	50%	0.123	closest allenii copy to brac by ML distance
+allenii_c3	brac-biased mosaic	4	6	60%	0.123	D122N Q136H H154L; most brac-like allenii copy
+brac_c1	brac-like	0	10	100%	0.000	I172V unique among brac copies
+brac_c2	brac-biased mosaic	1	9	90%	0.040	tandem copy; las-like at I172V; C135G vs c1
+brac_c3	brac-biased mosaic	1	9	90%	0.040	tandem copy; identical to c2 in alignment
+pulv	outgroup	—	—	—	0.193	outgroup for tree; not a phenotypic pole; unique at 12 152 180 183 277
