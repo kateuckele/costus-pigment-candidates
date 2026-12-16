@@ -1,0 +1,26 @@
+#nexus
+
+BEGIN Taxa;
+DIMENSIONS ntax=4;
+TAXLABELS
+[1] 'g18122_t1_lasius.lasius'
+[2] 'g18065_t1.allenii.copy1'
+[3] 'g27019_t1.bracteatus.copy3'
+[4] 'g16999_t1.pulverulentus.copy1'
+;
+END; [Taxa]
+
+BEGIN Splits;
+DIMENSIONS ntax=4 nsplits=7;
+FORMAT labels=no weights=yes confidences=no intervals=no;
+MATRIX
+	100	 2,
+	100	 3,
+	93	 1 4,
+	100	 4,
+	100	 1,
+	3	 1 3,
+	4	 1 2,
+;
+END; [Splits]
+

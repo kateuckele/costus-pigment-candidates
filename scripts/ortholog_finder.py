@@ -189,9 +189,9 @@ def main():
     if min_primary_len is not None:
         min_primary_len = int(min_primary_len)
 
-    blastn_cmd     = cfg.get("tools", {}).get("blastn", "blastn")
-    makeblastdb_cmd= cfg.get("tools", {}).get("makeblastdb", "makeblastdb")
-    gffread_cmd    = cfg.get("tools", {}).get("gffread", "gffread")
+    blastn_cmd     = os.path.expanduser(cfg.get("tools", {}).get("blastn", "blastn"))
+    makeblastdb_cmd= os.path.expanduser(cfg.get("tools", {}).get("makeblastdb", "makeblastdb"))
+    gffread_cmd    = os.path.expanduser(cfg.get("tools", {}).get("gffread", "gffread"))
 
     queries        = cfg["queries"]            # list of FASTA paths for candidate genes (lasius)
     species        = cfg["species"]            # dict of species with genome/gff/db_prefix
@@ -296,11 +296,45 @@ def main():
                     "copy_index": idx if mode != "best" else 1
                 })
 
+    # Apply optional per-query exclusions (off-synteny paralogs, etc.)
+    for filt in cfg.get("summary_filters", []):
+        qid = filt.get("query_id")
+        if not qid:
+            continue
+        bad_copies = {str(x) for x in filt.get("exclude_copy_indices", [])}
+        bad_subjects = {str(x) for x in filt.get("exclude_subjects", [])}
+        if not bad_copies and not bad_subjects:
+            continue
+        before = len(summary_rows)
+
+        def _keep(row, qid=qid, bad_copies=bad_copies, bad_subjects=bad_subjects):
+            if row["query_id"] != qid:
+                return True
+            if bad_copies and str(row.get("copy_index", "")) in bad_copies:
+                return False
+            if bad_subjects and str(row.get("subject", "")) in bad_subjects:
+                return False
+            return True
+
+        summary_rows = [r for r in summary_rows if _keep(r)]
+        dropped = before - len(summary_rows)
+        if dropped:
+            bits = []
+            if bad_copies:
+                bits.append(f"copies {sorted(bad_copies)}")
+            if bad_subjects:
+                bits.append(f"subjects {sorted(bad_subjects)}")
+            print(f"[FILTER] Dropped {dropped} row(s) for {qid} ({', '.join(bits)})")
+
     # 5) write a summary TSV
     import csv
     summary_path = outdir / "ortholog_summary.tsv"
     if summary_rows:
+        for row in summary_rows:
+            row.setdefault("source", "blast")
         keys = list(summary_rows[0].keys())
+        if "source" not in keys:
+            keys.append("source")
         with open(summary_path, "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=keys, delimiter="\t")
             w.writeheader()

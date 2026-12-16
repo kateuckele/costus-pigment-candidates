@@ -1,0 +1,4 @@
+species,accession_id,pollinator,SRA,flower_color,bract_color,nectar_guides,Anthocyanin_pattern
+Costus bracteatus,R3030,Insect,SRR18516557,yellow/red,green/red,yes,expressed_nectar_guides_and_bract
+Costus lasius,R3127,Hummingbird,SRR18516535,yellow,yellow,no,lost
+Costus villosissimus,R3074,Insect,SRR18516550,yellow,green,no,lost

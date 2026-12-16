@@ -1,0 +1,11 @@
+##patch-blast FLS query=g18085.t1 copy=3
+Chr6	exonerate:protein2genome:local	gene	3954891	3956161	.	-	.	ID=alle_patch_FLS_Chr6_copy3;Name=FLS;patch_source=blast_exonerate;query_id=g18085.t1;copy_index=3
+Chr6	exonerate:protein2genome:local	transcript	3954891	3956161	.	-	.	ID=alle_patch_FLS_Chr6_copy3.t1;Parent=alle_patch_FLS_Chr6_copy3
+Chr6	exonerate:protein2genome:local	exon	3954891	3955142	.	-	.	ID=alle_patch_FLS_Chr6_copy3.exon1;Parent=alle_patch_FLS_Chr6_copy3.t1;gene_id=alle_patch_FLS_Chr6_copy3;transcript_id=alle_patch_FLS_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	CDS	3954891	3955142	.	-	.	ID=alle_patch_FLS_Chr6_copy3.exon1.cds;Parent=alle_patch_FLS_Chr6_copy3.t1;gene_id=alle_patch_FLS_Chr6_copy3;transcript_id=alle_patch_FLS_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	exon	3955236	3955581	.	-	.	ID=alle_patch_FLS_Chr6_copy3.exon2;Parent=alle_patch_FLS_Chr6_copy3.t1;gene_id=alle_patch_FLS_Chr6_copy3;transcript_id=alle_patch_FLS_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	CDS	3955236	3955581	.	-	.	ID=alle_patch_FLS_Chr6_copy3.exon2.cds;Parent=alle_patch_FLS_Chr6_copy3.t1;gene_id=alle_patch_FLS_Chr6_copy3;transcript_id=alle_patch_FLS_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	exon	3955653	3956161	.	-	.	ID=alle_patch_FLS_Chr6_copy3.exon3;Parent=alle_patch_FLS_Chr6_copy3.t1;gene_id=alle_patch_FLS_Chr6_copy3;transcript_id=alle_patch_FLS_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	CDS	3955653	3956161	.	-	.	ID=alle_patch_FLS_Chr6_copy3.exon3.cds;Parent=alle_patch_FLS_Chr6_copy3.t1;gene_id=alle_patch_FLS_Chr6_copy3;transcript_id=alle_patch_FLS_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	start_codon	3956159	3956161	.	-	0	ID=alle_patch_FLS_Chr6_copy3.start;Parent=alle_patch_FLS_Chr6_copy3.t1
+Chr6	exonerate:protein2genome:local	stop_codon	3954891	3954893	.	-	0	ID=alle_patch_FLS_Chr6_copy3.stop;Parent=alle_patch_FLS_Chr6_copy3.t1

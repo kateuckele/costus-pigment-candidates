@@ -1,0 +1,8 @@
+target_id	gene_label	function_class	species	seqid	start	end	strand	gene_id	transcript_id	reference_fasta	gff3	confidence	notes
+lasius_C1_g18066	C1 copy 1	R2R3_MYB	Costus_lasius	Chrom6	3916602	3919212	-	g18066	g18066.t1	data/genomes/C.lasius_genome_NCBI.fasta	data/annotations/Lasius_annotation.renamed.gff3	high	C1 tandem copy 1 in QTL (g18066).
+lasius_C1_g18067	C1 copy 2	R2R3_MYB	Costus_lasius	Chrom6	3941292	3943932	-	g18067	g18067.t1	data/genomes/C.lasius_genome_NCBI.fasta	data/annotations/Lasius_annotation.renamed.gff3	high	C1 tandem copy 2 in QTL (g18067; formerly labeled C1-like).
+lasius_CHI1_g18077	CHI1	chalcone_isomerase	Costus_lasius	Chrom6	4051655	4052615	+	g18077	g18077.t1	data/genomes/C.lasius_genome_NCBI.fasta	data/annotations/Lasius_annotation.renamed.gff3	high	Chalcone-flavanone isomerase.
+lasius_CHI_like_g18078	CHI-like	chalcone_isomerase_like	Costus_lasius	Chrom6	4054705	4056302	-	g18078	g18078.t1	data/genomes/C.lasius_genome_NCBI.fasta	data/annotations/Lasius_annotation.renamed.gff3	medium	CHI-like copy in QTL.
+lasius_FLS_g18085	FLS/F3H	flavonol_synthase	Costus_lasius	Chrom6	4131856	4133129	-	g18085	g18085.t1	data/genomes/C.lasius_genome_NCBI.fasta	data/annotations/Lasius_annotation.renamed.gff3	high	Flavonol synthase / F3H-like.
+lasius_F3primeH_g18122	F3primeH	flavonoid_3_monooxygenase	Costus_lasius	Chrom6	4530657	4532539	-	g18122	g18122.t1	data/genomes/C.lasius_genome_NCBI.fasta	data/annotations/Lasius_annotation.renamed.gff3	high	F3 prime hydroxylase.
+lasius_MYB_g18140	MYB candidate	R2R3_MYB	Costus_lasius	Chrom6	4743022	4744329	-	g18140	g18140.t1	data/genomes/C.lasius_genome_NCBI.fasta	data/annotations/Lasius_annotation.renamed.gff3	high	R2R3-MYB in QTL.

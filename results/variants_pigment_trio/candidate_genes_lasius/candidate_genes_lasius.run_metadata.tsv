@@ -1,0 +1,18 @@
+target_set	candidate_genes_lasius
+targets_bed	/hb/scratch/kuckele/candidate_color_loci/config/targets/candidate_genes_lasius.bed
+filtered_bed	/hb/scratch/kuckele/candidate_color_loci/results/variants_pigment_trio/candidate_genes_lasius/candidate_genes_lasius.reference_filtered.bed
+min_depth	5
+min_qual_joint	10
+min_gq_per_sample	20
+min_alt_ad_per_sample	2
+max_depth_per_sample	200
+include_samples	SRR18516535,SRR18516557,SRR18516550
+exclude_samples	SRR18516544,SRR18516545
+exclude_flags	UNMAP,SECONDARY,QCFAIL,DUP
+per_sample_pass_expr	FORMAT/DP >= 5 && GT != "./." && GQ >= 20 && (GT = "RR" || AD[0:1] >= 2) && FORMAT/DP <= 200
+per_sample_fail_expr	FORMAT/DP < 5 || GT = "./." || GQ < 20 || (GT != "RR" && GT != "./." && AD[0:1] < 2) || FORMAT/DP > 200
+consensus_masking	bcftools consensus -m absolute coords (depth+vcf_fail) per region
+consensus_only	0
+bam_count	3
+raw_vcf	/hb/scratch/kuckele/candidate_color_loci/results/variants_pigment_trio/candidate_genes_lasius/candidate_genes_lasius.raw.vcf.gz
+filtered_vcf	/hb/scratch/kuckele/candidate_color_loci/results/variants_pigment_trio/candidate_genes_lasius/candidate_genes_lasius.filtered.vcf.gz

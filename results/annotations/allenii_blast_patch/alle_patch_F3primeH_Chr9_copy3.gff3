@@ -1,0 +1,9 @@
+##patch-blast F3primeH query=g18122.t1 copy=3
+Chr9	exonerate:protein2genome:local	gene	113885601	113887465	.	-	.	ID=alle_patch_F3primeH_Chr9_copy3;Name=F3primeH;patch_source=blast_exonerate;query_id=g18122.t1;copy_index=3
+Chr9	exonerate:protein2genome:local	transcript	113885601	113887465	.	-	.	ID=alle_patch_F3primeH_Chr9_copy3.t1;Parent=alle_patch_F3primeH_Chr9_copy3
+Chr9	exonerate:protein2genome:local	exon	113885601	113886197	.	-	.	ID=alle_patch_F3primeH_Chr9_copy3.exon1;Parent=alle_patch_F3primeH_Chr9_copy3.t1;gene_id=alle_patch_F3primeH_Chr9_copy3;transcript_id=alle_patch_F3primeH_Chr9_copy3.t1
+Chr9	exonerate:protein2genome:local	CDS	113885601	113886197	.	-	.	ID=alle_patch_F3primeH_Chr9_copy3.exon1.cds;Parent=alle_patch_F3primeH_Chr9_copy3.t1;gene_id=alle_patch_F3primeH_Chr9_copy3;transcript_id=alle_patch_F3primeH_Chr9_copy3.t1
+Chr9	exonerate:protein2genome:local	exon	113886536	113887465	.	-	.	ID=alle_patch_F3primeH_Chr9_copy3.exon2;Parent=alle_patch_F3primeH_Chr9_copy3.t1;gene_id=alle_patch_F3primeH_Chr9_copy3;transcript_id=alle_patch_F3primeH_Chr9_copy3.t1
+Chr9	exonerate:protein2genome:local	CDS	113886536	113887465	.	-	.	ID=alle_patch_F3primeH_Chr9_copy3.exon2.cds;Parent=alle_patch_F3primeH_Chr9_copy3.t1;gene_id=alle_patch_F3primeH_Chr9_copy3;transcript_id=alle_patch_F3primeH_Chr9_copy3.t1
+Chr9	exonerate:protein2genome:local	start_codon	113887463	113887465	.	-	0	ID=alle_patch_F3primeH_Chr9_copy3.start;Parent=alle_patch_F3primeH_Chr9_copy3.t1
+Chr9	exonerate:protein2genome:local	stop_codon	113885601	113885603	.	-	0	ID=alle_patch_F3primeH_Chr9_copy3.stop;Parent=alle_patch_F3primeH_Chr9_copy3.t1

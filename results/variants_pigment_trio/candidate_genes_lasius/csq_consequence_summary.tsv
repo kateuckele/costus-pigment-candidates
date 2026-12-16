@@ -1,0 +1,14 @@
+consequence	count
+intron	240
+missense	43
+synonymous	37
+splice_region	3
+@4054892	2
+@3916775	1
+@4052571,synonymous	1
+@4054892,missense	1
+@4054892,synonymous	1
+@4056290,synonymous	1
+frameshift	1
+*missense	1
+stop_gained	1

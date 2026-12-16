@@ -1,0 +1,13 @@
+##patch-blast C1 query=g18066.t1 copy=2
+Chr6	exonerate:protein2genome:local	gene	3768777	3771524	.	-	.	ID=alle_patch_C1_Chr6_copy2;Name=C1;patch_source=blast_exonerate;query_id=g18066.t1;copy_index=2
+Chr6	exonerate:protein2genome:local	transcript	3768777	3771524	.	-	.	ID=alle_patch_C1_Chr6_copy2.t1;Parent=alle_patch_C1_Chr6_copy2
+Chr6	exonerate:protein2genome:local	exon	3768777	3768805	.	-	.	ID=alle_patch_C1_Chr6_copy2.exon1;Parent=alle_patch_C1_Chr6_copy2.t1;gene_id=alle_patch_C1_Chr6_copy2;transcript_id=alle_patch_C1_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	CDS	3768777	3768805	.	-	.	ID=alle_patch_C1_Chr6_copy2.exon1.cds;Parent=alle_patch_C1_Chr6_copy2.t1;gene_id=alle_patch_C1_Chr6_copy2;transcript_id=alle_patch_C1_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	exon	3768807	3769417	.	-	.	ID=alle_patch_C1_Chr6_copy2.exon2;Parent=alle_patch_C1_Chr6_copy2.t1;gene_id=alle_patch_C1_Chr6_copy2;transcript_id=alle_patch_C1_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	CDS	3768807	3769417	.	-	.	ID=alle_patch_C1_Chr6_copy2.exon2.cds;Parent=alle_patch_C1_Chr6_copy2.t1;gene_id=alle_patch_C1_Chr6_copy2;transcript_id=alle_patch_C1_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	exon	3770427	3770556	.	-	.	ID=alle_patch_C1_Chr6_copy2.exon3;Parent=alle_patch_C1_Chr6_copy2.t1;gene_id=alle_patch_C1_Chr6_copy2;transcript_id=alle_patch_C1_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	CDS	3770427	3770556	.	-	.	ID=alle_patch_C1_Chr6_copy2.exon3.cds;Parent=alle_patch_C1_Chr6_copy2.t1;gene_id=alle_patch_C1_Chr6_copy2;transcript_id=alle_patch_C1_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	exon	3771389	3771524	.	-	.	ID=alle_patch_C1_Chr6_copy2.exon4;Parent=alle_patch_C1_Chr6_copy2.t1;gene_id=alle_patch_C1_Chr6_copy2;transcript_id=alle_patch_C1_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	CDS	3771389	3771524	.	-	.	ID=alle_patch_C1_Chr6_copy2.exon4.cds;Parent=alle_patch_C1_Chr6_copy2.t1;gene_id=alle_patch_C1_Chr6_copy2;transcript_id=alle_patch_C1_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	start_codon	3771522	3771524	.	-	0	ID=alle_patch_C1_Chr6_copy2.start;Parent=alle_patch_C1_Chr6_copy2.t1
+Chr6	exonerate:protein2genome:local	stop_codon	3768777	3768779	.	-	0	ID=alle_patch_C1_Chr6_copy2.stop;Parent=alle_patch_C1_Chr6_copy2.t1

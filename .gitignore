@@ -2,12 +2,42 @@
 data/genomes/*.fasta
 data/genomes/*.fa
 data/genomes/*.fna
+data/genomes/*.fai
 
 # Ignore genome annotations
 data/annotations/*.gff3
+
+# bcftools csq lowercase reference (generate with scripts/hpc/fix_gff_for_csq.sh --write-fasta)
+data/reference/csq/*.csq.fasta
+data/reference/csq/*.csq.fasta.fai
+
+# Optional regeneratable WGS intermediates (committed callsets are tracked)
+results/variants_pigment_trio/**/*.raw.vcf.gz
+results/variants_pigment_trio/**/*.raw.vcf.gz.tbi
+results/variants_pigment_trio/**/*.lc.vcf.gz
+results/variants_pigment_trio/**/*.lc.vcf.gz.tbi
+results/variants_pigment_trio/**/whatshap/
 
 # Ignore BLAST databases (blastdb)
 results/blastdb/*
 
 # macOS
 .DS_Store
+
+# SLURM logs
+logs/*
+
+# Python
+scripts/__pycache__/
+**/__pycache__/
+
+# IQ-TREE regeneratable intermediates
+results/alignments+trees/*.ckp.gz
+results/alignments+trees/*.model.gz
+results/alignments+trees/*.uniqueseq.phy
+
+results/orthologs/_tmp_regions/
+
+# Regeneratable local BLAST DBs / backups
+results/annotations/allenii_blast_patch/blast_db/
+data/annotations/*.bak
