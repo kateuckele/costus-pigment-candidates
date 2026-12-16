@@ -2,7 +2,7 @@
 
 #### *C. villosissimus* whole-genome sequencing at the *C1* locus
 
-Illumina WGS for *C. villosissimus* (SRR18516550; ~71× expected genome depth) was aligned to the *C. lasius* reference and jointly variant-called with *C. lasius* (SRR18516535) and *C. bracteatus* (SRR18516557) across the seven lasius candidate-gene intervals on chromosome 6. At the *C1* locus (*C. lasius* g18066; Chrom6:3916602–3919212), the filtered trio VCF contained 87 segregating sites.
+Illumina WGS for *C. villosissimus* (SRR18516550; ~71× expected genome depth) was aligned to the *C. lasius* reference and jointly variant-called with *C. lasius* (SRR18516535) and *C. bracteatus* (SRR18516557) across the seven lasius candidate-gene intervals on chromosome 6. *C. lasius* carries two tandem *C1* copies (g18066 copy 1, Chrom6:3916602–3919212; g18067 copy 2, Chrom6:3941292–3943932). At the *C1* copy-1 locus, the filtered trio VCF contained 87 segregating sites.
 
 **Genotype completeness.** *C. villosissimus* genotypes were missing at 23 of 87 variant sites (26.4%), compared with 1 of 87 (1.1%) in *C. lasius* and 0 of 87 in *C. bracteatus*. Missing genotypes were concentrated in non-coding (predominantly intronic) sites: all 23 coding variant sites at *C1* had called villosissimus genotypes (0% missing). Mean mapped depth at the *C1* gene body was lower in villosissimus (11×) than in *C. lasius* (67×) or *C. bracteatus* (42×), consistent with reduced read support at this large, repetitive locus rather than low overall sequencing depth.
 

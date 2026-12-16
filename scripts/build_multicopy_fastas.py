@@ -244,7 +244,28 @@ def main() -> None:
         if qrecs:
             _, qseq = qrecs[0]
             query_nt = qseq
-            pep = translate_dna(qseq).split("*")[0]
+
+        tandem = meta.get("lasius_tandem")
+        if tandem:
+            for entry in tandem:
+                tfa = root / entry["fasta"]
+                trecs = read_fasta(tfa)
+                if not trecs:
+                    print(f"[WARN] Empty lasius tandem FASTA: {tfa}")
+                    continue
+                pep = translate_dna(trecs[0][1]).split("*")[0]
+                gid = entry.get("gene_id", qid)
+                copy = entry.get("copy", "1")
+                interval = entry.get("interval", "")
+                hdr = (
+                    f"{gid}.lasius|{gene_name}|species=lasius|source=lasius_reference|"
+                    f"copy={copy}"
+                )
+                if interval:
+                    hdr += f"|{interval}"
+                records.append((hdr, pep))
+        elif qrecs:
+            pep = translate_dna(query_nt).split("*")[0]
             records.append((f"{qid}.lasius|{gene_name}|source=lasius_reference", pep))
 
         gene_rows = [r for r in rows if r["query_id"] == qid]

@@ -39,7 +39,11 @@ COL_UNIQ <- "#D9D9D9" # copy-unique residue
 # ── read alignment ───────────────────────────────────────────────────────────
 aln_aa <- readAAStringSet(align_file)
 aln <- setNames(as.character(aln_aa), names(aln_aa))
-ref_id <- grep("lasius", names(aln), value = TRUE)[1]
+# Numbering / polarization reference = lasius tandem copy 1 (g18066)
+ref_id <- grep("g18066.*lasius\\.copy1", names(aln), value = TRUE)[1]
+if (is.na(ref_id)) {
+  stop("Could not find lasius copy 1 (g18066) in alignment: ", align_file)
+}
 ref_aln <- strsplit(aln[[ref_id]], "")[[1]]
 ungapped_pos <- 0L
 aa_to_col <- integer()
@@ -52,7 +56,8 @@ for (col in seq_along(ref_aln)) {
 
 # Tip IDs must match sanitized IQ-TREE labels in C1_aligned.fa / C1_tree.treefile
 tip_labels <- c(
-  "g18066_t1_lasius.lasius" = "C. lasius (1\u00d7)",
+  "g18066_t1_lasius.lasius.copy1" = "C. lasius copy 1",
+  "g18067_t1_lasius.lasius.copy2" = "C. lasius copy 2",
   "SRR18516550_villosissimus_C1_lasius_consensus.villosissimus.copy1" = "C. villosissimus (1\u00d7)",
   "alle_patch_C1_Chr6_copy3_t1.allenii.copy1" = "C. allenii copy 1",
   "alle_patch_C1_Chr6_copy1_t1.allenii.copy2" = "C. allenii copy 2",
@@ -63,27 +68,27 @@ tip_labels <- c(
   "g16951_t1.pulverulentus.copy1" = "C. pulverulentus (1\u00d7)"
 )
 
-# las/brac dimorphic sites (lasius aa numbering)
-# Domain tags: mapped from MYB_annotator R2R3 call on lasius g18066.t1 (aa 13-113)
-# and HTH myb-type repeat boundaries in maize C1 (UniProt P10290; R2 9-65, R3 66-116),
-# transferred to lasius numbering with a +4-aa N-terminal offset vs maize.
+# Variable sites (lasius copy-1 aa numbering), including differences introduced by
+# lasius tandem copy 2 (g18067). Domain tags: MYB_annotator on g18066.t1 (aa 13-113)
+# + maize C1 (P10290) HTH boundaries transferred with +4-aa N-terminal offset.
 sites <- data.frame(
   aa = c(
-    12, 29, 37, 48, 115, 122, 126, 135, 136, 152, 154, 172,
-    180, 183, 192, 202, 214, 227, 228, 244, 260, 277
+    12, 29, 37, 48, 115, 122, 125, 126, 135, 136, 152, 154, 172,
+    180, 183, 192, 202, 214, 223, 227, 228, 230, 244, 260, 277, 291
   ),
   las = c(
-    "A", "C", "N", "E", "R", "N", "K", "C", "Q", "R", "L", "V",
-    "N", "T", "V", "M", "H", "E", "T", "S", "D", "W"
+    "A", "C", "N", "E", "R", "N", "R", "K", "C", "Q", "R", "L", "V",
+    "N", "T", "V", "M", "H", "I", "E", "T", "D", "S", "D", "W", "G"
   ),
   brac = c(
-    "A", "C", "K", "K", "S", "D", "K", "C", "H", "R", "L", "I",
-    "N", "T", "V", "M", "P", "G", "A", "R", "D", "W"
+    "A", "C", "K", "K", "S", "D", "R", "K", "G", "H", "R", "L", "V",
+    "N", "T", "V", "M", "P", "I", "G", "A", "D", "R", "D", "W", "G"
   ),
   domain = c(
     "N-term", "R2", "R2", "R2", "R3", "C-term", "C-term", "C-term", "C-term",
     "C-term", "C-term", "C-term", "C-term", "C-term", "C-term", "C-term",
-    "C-term", "C-term", "C-term", "C-term", "C-term", "C-term"
+    "C-term", "C-term", "C-term", "C-term", "C-term", "C-term", "C-term",
+    "C-term", "C-term", "C-term"
   ),
   stringsAsFactors = FALSE
 )
@@ -107,7 +112,8 @@ pulv_residues <- sapply(sites$aa, function(a) residue_at(pulv_id, a))
 
 # publication row order (top -> bottom)
 block_tip_labels <- c(
-  "g18066_t1_lasius.lasius",
+  "g18066_t1_lasius.lasius.copy1",
+  "g18067_t1_lasius.lasius.copy2",
   "SRR18516550_villosissimus_C1_lasius_consensus.villosissimus.copy1",
   "alle_patch_C1_Chr6_copy3_t1.allenii.copy1",
   "alle_patch_C1_Chr6_copy1_t1.allenii.copy2",
@@ -253,8 +259,8 @@ unlink(tree_png)
 
 dir.create(dirname(out_pdf), recursive = TRUE, showWarnings = FALSE)
 
-ggsave(out_pdf, combined, width = 15.5, height = 6.2, device = cairo_pdf)
-ggsave(out_png, combined, width = 15.5, height = 6.2, dpi = 300)
+ggsave(out_pdf, combined, width = 16.5, height = 6.8, device = cairo_pdf)
+ggsave(out_png, combined, width = 16.5, height = 6.8, dpi = 300)
 
 message("Wrote: ", out_pdf)
 message("Wrote: ", out_png)

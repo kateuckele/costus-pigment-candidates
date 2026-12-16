@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Phase variants in the lasius C1 locus only (exploratory / per-sample tests).
+# Phase variants at lasius C1 tandem copies (g18066 copy 1 + g18067 copy 2).
 #
 # For the csq pipeline, use phase_lasius_whatshap.sh or run_phase_csq_pigment_trio.sh
 # on the full trio filtered VCF instead.
@@ -21,7 +21,10 @@ source "${SCRIPT_DIR}/../common.sh"
 REF="${LASIUS_REF}"
 VCF_DIR="${VCF_DIR:-${VARIANTS_ROOT}/candidate_genes_lasius}"
 INPUT_VCF="${INPUT_VCF:-${VCF_DIR}/candidate_genes_lasius.filtered.vcf.gz}"
-REGION="${REGION:-Chrom6:3916602-3919212}"
+# Default spans both tandem C1 copies (GFF: g18066 + g18067). Override with REGION=
+# or use REGIONS= for comma-separated per-copy intervals.
+REGION="${REGION:-Chrom6:3916602-3943932}"
+REGIONS="${REGIONS:-Chrom6:3916602-3919212,Chrom6:3941292-3943932}"
 OUTDIR="${OUTDIR:-${VCF_DIR}/whatshap}"
 SAMPLE="${SAMPLE:-}"  # empty = all samples in VCF with matching BAMs
 
@@ -66,13 +69,14 @@ LABEL="$(IFS=_; echo "${SAMPLES[*]}")"
 PHASED_VCF="${OUTDIR}/C1_${LABEL}.phased.vcf.gz"
 REPORT="${OUTDIR}/C1_${LABEL}.phased.report.txt"
 
-echo "WhatsHap C1 phasing" >&2
+echo "WhatsHap C1 phasing (lasius copy 1 + copy 2)" >&2
 echo "  INPUT_VCF=${INPUT_VCF}" >&2
 echo "  REGION=${REGION}" >&2
+echo "  REGIONS=${REGIONS}" >&2
 echo "  SAMPLES=${SAMPLES[*]}" >&2
 echo "  OUT=${PHASED_VCF}" >&2
 
-# Subset to C1 interval for speed and relevant phasing blocks.
+# Subset to C1 tandem span (or per-copy REGIONS) for speed and relevant phasing blocks.
 REGION_VCF="${OUTDIR}/C1_input.subset.vcf.gz"
 bcftools view -r "$REGION" -Oz -o "$REGION_VCF" "$INPUT_VCF"
 bcftools index -t "$REGION_VCF"

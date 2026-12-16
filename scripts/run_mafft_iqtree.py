@@ -27,6 +27,7 @@ def sanitize_id(meta: dict[str, str]) -> str:
     sid = meta["seq_id"].replace(".", "_")
     sp = meta["species"]
     copy = meta["copy"]
+    # Always retain copyN for multi-copy taxa (incl. lasius tandem C1).
     if copy in ("ref", "lasius_reference"):
         return f"{sid}.{sp}"
     return f"{sid}.{sp}.copy{copy}"

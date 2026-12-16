@@ -1,42 +1,53 @@
 # C1 variant and domain reference
 
-Reference summary for cross-species C1 protein sequence comparisons among *Costus* candidate species. Amino-acid numbering follows **C. lasius g18066.t1** (300 aa; anthocyanin-regulatory R2R3-MYB).
+Reference summary for cross-species C1 protein sequence comparisons among *Costus* candidate species. Amino-acid numbering follows **C. lasius g18066.t1 copy 1** (300 aa; anthocyanin-regulatory R2R3-MYB). *C. lasius* g18067.t1 is treated as **tandem C1 copy 2** (paralog by local duplication), not a separate “C1-like” biology class.
 
 ## Species framing
 
 | Species | Role in analysis | Pigment phenotype (flower parts) | C1 copies |
 |---------|------------------|----------------------------------|-----------|
-| *C. lasius* | Anth− reference sequence | Minimal anthocyanins (except bracts) | 1 |
+| *C. lasius* | Anth− reference sequence | Minimal anthocyanins (except bracts) | **2 tandem copies** (g18066, g18067) |
 | *C. bracteatus* | Anth+ reference sequence | Anthocyanin+ | 3 tandem copies |
 | *C. allenii* | Test taxon (anth+); mosaic sequences | Anthocyanin+ | 3 copies (Chr6) |
 | *C. pulverulentus* | Phylogenetic outgroup only | Outgroup for tree rooting | 1 |
 
-Pulverulentus is **not** used as a phenotypic pole in the block chart. Lasius and bracteatus define lasius-like (anth−) vs brac-like (anth+) polarization.
+Pulverulentus is **not** used as a phenotypic pole in the block chart. Lasius **copy 1** and bracteatus **copy 1** define lasius-like (anth−) vs brac-like (anth+) polarization.
 
 ## Key files
 
 | File | Description |
 |------|-------------|
-| `C1_aligned.fa` | MAFFT protein alignment (lasius aa numbering) |
-| `C1_tree.treefile` | IQ-TREE gene tree |
+| `C1_candidates.fasta` | Multi-copy protein set (includes lasius copy 1 + copy 2) |
+| `C1_aligned.fa` | MAFFT protein alignment (lasius copy-1 aa numbering) |
+| `C1_tree.treefile` / `C1_tree.tre` | IQ-TREE gene tree |
 | `C1_variant_summary.tsv` | Variable sites and copy-level variant classes |
 | `../figures/C1_tree_and_variant_blocks.pdf` | Publication figure (tree + polarized block chart) |
 | `../../scripts/plot_c1_figure.R` | Figure generation script |
+
+## Genomic intervals (lasius GFF)
+
+| Copy | Gene | Transcript | Chrom6 interval | Target ID |
+|------|------|------------|-----------------|-----------|
+| 1 | g18066 | g18066.t1 | 3916602–3919212 (−) | `lasius_C1_g18066` |
+| 2 | g18067 | g18067.t1 | 3941292–3943932 (−) | `lasius_C1_g18067` |
+
+Both intervals are in `config/candidate_loci.tsv`, `results/targets/candidate_genes_lasius.bed`, and the pigment-trio CSQ GFF. WhatsHap / het helpers default to both copies (see `scripts/hpc/phase_c1_whatshap.sh`, `scripts/vill_c1_het_analysis.py`).
 
 ---
 
 ## Copy structure
 
-- **Lasius:** 1 C1 (`g18066.t1`) + separate C1-like (`g18067.t1`; not in multi-copy FASTA)
+- **Lasius:** 2 tandem C1 copies (`g18066` = copy 1; `g18067` = copy 2)
 - **Bracteatus:** 3 tandem C1 copies (`g26968`–`g26970`)
 - **Allenii:** 3 Liftoff/Exonerate-patched copies on Chr6 (~3.72–3.77 Mb)
 - **Pulverulentus:** 1 copy (`g16951.t1`)
+- **Villosissimus:** WGS consensus reconstructed at the **lasius copy-1** locus (g18066 interval)
 
-### Near-identical copies
+### Near-identical / informative copy differences
 
-- **Allenii copy 1 vs copy 2:** differ at **aa 29 only** (G vs C). Identical at all other variable sites.
-- **Bracteatus copies 2 vs 3:** identical in `C1_aligned.fa`; both differ from copy 1 at **aa 135** (G vs C).
-- **IQ-TREE note:** Allenii copy 2 has a minimum branch length (`1e-6`) in the tree file because it is nearly identical to copy 1; the figure script balances sister-tip display lengths for visualization.
+- **Lasius copy 1 vs copy 2:** differ at several sites including aa 48, 115, 122, 125, 223, 228, 230, 244, 291 (copy 2 is a mosaic relative to copy 1 / brac polarization).
+- **Allenii copy 1 vs copy 2:** differ at **aa 29 only** (G vs C) in prior releases; re-check `C1_aligned.fa` after rebuilds.
+- **IQ-TREE:** nearly identical tips may receive minimum branch lengths (`1e-6`); the figure script balances sister-tip display lengths for visualization.
 
 ---
 
@@ -63,131 +74,58 @@ Domain tags in the publication figure are **not** from InterProScan on the Costu
    - **R3:** aa 70–120
    - **C-term:** aa 121–300
 
-### What each region does
-
-| Region | Approx. lasius range | Main role | Substitution importance (general) |
-|--------|---------------------|-----------|-----------------------------------|
-| N-term | 1–12 | Activation/modulation (less conserved) | Usually lower |
-| R2 | 13–69 | DNA binding (HTH motif 1) | Moderate — can affect binding/stability |
-| R3 | 70–120 | DNA binding (HTH motif 2) | Moderate — edge sites may affect partner interfaces |
-| C-term | 121–300 | bHLH interaction, transactivation, allele-specific effects | **Often highest** for output/pigment differences |
-
-The C-terminal half is frequently **disordered** (no classic Pfam domain) but is biologically important. Maize *C1* allelic variation affecting pigmentation often maps to the C-terminal region rather than the HTH cores.
-
-### Would InterPro/Pfam add anything?
-
-An InterProScan/Pfam run on lasius C1 would **not** change the conclusion that this is R2R3-MYB C1. It would add:
-
-- **Direct** HMM-based boundaries on the lasius sequence (e.g. Pfam Myb_DNA-binding, PF00249)
-- **E-values / bit scores** and citable accession numbers
-- An independent check of the R2/R3 split (especially borderline sites like aa 115)
-
-It would **not** likely annotate the C-terminal variable sites (122–244) beyond "C-term," because that region is typically unstructured in Pfam.
-
 ---
 
 ## Variable sites (complete panel)
 
-**22 amino-acid sites** vary among the nine sequences in `C1_aligned.fa` (lasius, vill WGS consensus, allenii copies 1–3, brac copies 1–3, pulv). All are shown in the block chart and `C1_variant_summary.tsv`.
+**26 amino-acid sites** vary among the ten sequences in `C1_aligned.fa` (lasius copies 1–2, vill WGS consensus, allenii copies 1–3, brac copies 1–3, pulv). All are shown in the block chart and `C1_variant_summary.tsv`.
 
 ### Las/brac dimorphic sites (10)
 
-Fixed between lasius (anth−) and brac copy 1 (anth+) reference sequences:
+Fixed between lasius **copy 1** (anth−) and brac **copy 1** (anth+) reference sequences in the current alignment:
 
-| aa | Domain | Lasius | Brac | Fixed las/brac | Phenotype correlation |
-|----|--------|--------|------|----------------|----------------------|
-| 37 | R2 | N | K | yes | Moderate — brac-like in pigment+ copies |
-| 48 | R2 | E | K | yes | **Strong** — brac-like in all pigment+ copies; lasius WGS also K |
-| 115 | R3 | R | S | yes | **Weak** — lasius-like in anth+ allenii copies 1–2 |
-| 122 | C-term | N | D | yes | Mixed — brac-like in allenii c3 and vill |
-| 136 | C-term | Q | H | yes | Mixed — brac-like in allenii c3 and vill |
-| 172 | C-term | V | I | yes | Copy-specific — I172V in brac c1 only |
-| 214 | C-term | H | P | yes | **Weak** — lasius-like in anth+ allenii copies 1–2 |
-| 227 | C-term | E | G | yes | **Strong** — brac-like in all pigment+ copies |
-| 228 | C-term | T | A | yes | **Strong** — brac-like in all pigment+ copies; lasius WGS also A |
-| 244 | C-term | S | R | yes | **Strong** — brac-like in all pigment+ copies |
+| aa | Domain | Lasius c1 | Brac c1 | Notes |
+|----|--------|-----------|---------|-------|
+| 37 | R2 | N | K | |
+| 48 | R2 | E | K | Lasius copy 2 is brac-like (K) |
+| 115 | R3 | R | S | Lasius copy 2 is brac-like (S) |
+| 122 | C-term | N | D | Lasius copy 2 is brac-like (D) |
+| 135 | C-term | C | G | Brac copy 3 retains C in this alignment |
+| 136 | C-term | Q | H | |
+| 214 | C-term | H | P | |
+| 227 | C-term | E | G | Lasius copy 2 remains E |
+| 228 | C-term | T | A | Lasius copy 2 is brac-like (A) |
+| 244 | C-term | S | R | Lasius copy 2 is brac-like (R) |
 
-### Other variable sites (12)
+### Lasius copy-2–informative sites
 
-Not las/brac fixed; still included in the full panel:
+| aa | Domain | Copy1 | Copy2 | Notes |
+|----|--------|-------|-------|-------|
+| 125 | C-term | R | H | Copy-unique |
+| 223 | C-term | I | T | Copy-unique |
+| 230 | C-term | D | N | Copy-unique |
+| 291 | C-term | G | R | Copy-unique |
 
-| aa | Domain | Pattern | Notes |
-|----|--------|---------|-------|
-| 12 | N-term | pulv T | Outgroup only |
-| 29 | R2 | alle_c1 G | Copy-specific within allenii |
-| 126 | C-term | vill N | Vill WGS-specific (K126N) |
-| 135 | C-term | brac_c2/c3 G | Brac copy 2/3 vs copy 1/lasius (C) |
-| 152 | C-term | pulv C | Outgroup only |
-| 154 | C-term | alle_c3 H | Copy-specific within allenii |
-| 180 | C-term | pulv S | Outgroup only |
-| 183 | C-term | pulv S | Outgroup only |
-| 192 | C-term | allenii G | Shared across all three allenii copies |
-| 202 | C-term | vill T | Vill WGS-specific (M202T) |
-| 260 | C-term | vill E | Vill WGS-specific (D260E) |
-| 277 | C-term | pulv C | Outgroup; C-term linker (**W277C**); DELAPWALL otherwise conserved |
+Plus shared polarization sites above where copy 2 matches brac (48, 115, 122, 228, 244) or retains lasius (227).
 
 ---
 
 ## Copy-level variant summary
 
-Mosaic scores count lasius-like vs brac-like alleles at the **10 las/brac dimorphic sites** above (aa 37, 48, 115, 122, 136, 172, 214, 227, 228, 244).
+Mosaic scores count lasius-like vs brac-like alleles at the **10 las/brac dimorphic sites** above (relative to lasius copy 1 / brac copy 1). See `C1_variant_summary.tsv` for the live table.
 
-| Copy | Class | L alleles | B alleles | % brac-like | Notes |
-|------|-------|-----------|-----------|-------------|-------|
-| Lasius | lasius-like | 10 | 0 | 0% | Anth− reference |
-| Vill | brac-biased mosaic | 4 | 6 | 60% | WGS consensus; extra vill-only 126N, 202T, 260E |
-| Allenii c1 | mosaic | 5 | 5 | 50% | Nearly identical to c2; shared V192G |
-| Allenii c2 | mosaic | 5 | 5 | 50% | Differs from c1 at aa 29 only |
-| Allenii c3 | brac-biased mosaic | 4 | 6 | 60% | D122, H136, H154L |
-| Brac c1 | brac-like | 0 | 10 | 100% | I172V unique among brac copies |
-| Brac c2 | brac-biased mosaic | 1 | 9 | 90% | Las-like at I172V; C135G vs c1 |
-| Brac c3 | brac-biased mosaic | 1 | 9 | 90% | Identical to c2 |
-| Pulv | outgroup | — | — | — | Mixed; not a phenotypic pole |
+| Copy | Class (approx.) | Notes |
+|------|-----------------|-------|
+| Lasius c1 | lasius-like | Anth− reference |
+| Lasius c2 | mosaic (~50% brac-like) | Tandem paralog; not “C1-like” biology chase |
+| Vill | brac-biased mosaic | WGS consensus at copy-1 locus |
+| Allenii c1–c3 | mosaics | Copy-specific residues retained |
+| Brac c1–c3 | brac-like / near-brac | Anth+ pole |
+| Pulv | outgroup | Phylogeny only |
 
 ### Phylogeny (IQ-TREE, pulv-rooted)
 
-- Pulv is outgroup to ingroup.
-- Lasius + allenii form one clade; brac copies form a sister clade.
-- Allenii c1 ≈ c2 (sisters); c3 is more divergent within the allenii clade.
-
----
-
-## Functional interpretation
-
-### How to think about mechanism
-
-```
-DNA binding (R2/R3)  →  Can C1 bind anthocyanin gene promoters?
-        ↓
-C-term + bHLH partner →  Can it recruit MBW partners and activate strongly?
-        ↓
-Copy number / expression →  How much functional C1 is present?
-        ↓
-Rest of pathway (CHI, F3'H, FLS, …) →  Complementary changes
-```
-
-### Site priority for functional hypotheses
-
-**Tier 1 — strongest phenotype association in this dataset**
-
-- **E227G, T228A, S244R** (C-term cluster): brac-like in all anth+ taxa and all allenii copies. Most consistent with anthocyanin output differences. Matches literature where C-terminal C1 variation affects activation/bHLH interaction.
-
-- **E48K** (R2): brac-like in all pigment+ copies. Credible DNA-binding or stability effect; charge change (E→K) near HTH motif.
-
-**Tier 2 — copy-specific or partial association**
-
-- **D122, H136, H154L** (C-term): contribute to allenii c3 being the most brac-biased copy; may tune copy-specific function.
-
-**Tier 3 — poor phenotype correlates in this dataset**
-
-- **R115S, H214P**: brac differs from lasius, but anth+ allenii copies 1–2 retain the **lasius** state. C1 coding state at these sites alone does not explain the anth+ allenii phenotype; regulation, copy 3, C1-like, or other pathway genes may matter.
-
-### Main conclusions (coding sequence)
-
-1. No single C1 copy sequence in allenii fully matches lasius or brac — all are **mosaics**.
-2. The **C-terminal block (227/228/244)** plus **E48K** best track pigment+ vs anth− polarization.
-3. **C1 coding variation alone may not fully explain** the anth+ allenii phenotype given lasius-like residues at 115 and 214 in copies 1–2.
-4. **Copy 3** (most brac-biased) and **expression/regulatory** differences warrant follow-up.
+Rebuild with MAFFT `--auto` + IQ-TREE ModelFinder Plus, 1,000 UFBoot, pulverulentus outgroup (`scripts/run_mafft_iqtree.py`). Tandem copies within a species are treated as paralogs.
 
 ---
 
@@ -196,7 +134,7 @@ Rest of pathway (CHI, F3'H, FLS, …) →  Complementary changes
 Publication figure: `results/figures/C1_tree_and_variant_blocks.pdf`
 
 - **Panel A:** IQ-TREE, rooted on *C. pulverulentus*
-- **Panel B:** Polarized block chart at all **22** variable sites
+- **Panel B:** Polarized block chart at all variable sites (includes lasius copy 2)
 - **Colors:** lasius-like `#FFBF00`, brac-like `#C35D55`, copy-unique `#D9D9D9`
 - **Regenerate:** `Rscript scripts/plot_c1_figure.R`
 
@@ -205,19 +143,11 @@ Publication figure: `results/figures/C1_tree_and_variant_blocks.pdf`
 ## Caveats
 
 - Correlation ≠ causation; no site-directed mutagenesis or transgenic tests yet.
-- Allenii annotations are Liftoff + Exonerate patches; one extra aa in copy 1 (301 aa) with correct C-term motif after G insertion fix.
-- Paralog copies are not segregating population alleles; interpret as **copy-specific sequences**, not alleles segregating within a species.
+- Lasius copy 2 is a **tandem duplicate / paralog**; do not interpret as a separate ortholog class beyond representing both copies.
+- Paralog copies are not segregating population alleles; interpret as **copy-specific sequences**.
 - Pulv used for phylogeny only; do not polarize phenotype against pulv.
-- WGS validation of the allenii Chr6 extra **G** at the C1 3′ exon (~3750892) is pending.
+- Vill WGS consensus remains anchored to the **copy-1** interval unless a separate copy-2 reconstruction is run (`REGION=chrom6:3941292-3943932`).
 
 ---
 
-## Suggested follow-ups
-
-1. InterProScan on lasius g18066.t1 for manuscript-ready Pfam coordinates.
-2. Map allenii C1 copies onto QTL coordinates.
-3. Copy-specific expression (Nanopore RNA-seq) for allenii c1/c2/c3.
-4. Extend block-chart approach to CHI1, F3′H, FLS, and other candidates.
-5. WGS read mapping at the allenii C1 extra-G locus.
-
-*Last updated: 2026-07-30*
+*Last updated: 2026-12-15 (America/Los_Angeles) — lasius g18067 added as C1 copy 2*

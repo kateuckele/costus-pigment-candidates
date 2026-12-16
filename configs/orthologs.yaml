@@ -67,6 +67,16 @@ multicopy_genes:
   C1:
     query_id: g18066.t1
     lasius_query: data/candidates/C_lasius_C1_transcript.fa
+    # Tandem paralog on Chrom6 (Kate-approved: represent as C1 copy 2, not C1-like).
+    lasius_tandem:
+      - gene_id: g18066.t1
+        copy: 1
+        fasta: data/candidates/C_lasius_C1_transcript.fa
+        interval: "Chrom6:3916602-3919212"
+      - gene_id: g18067.t1
+        copy: 2
+        fasta: data/candidates/C_lasius_C1_like_transcript.fa
+        interval: "Chrom6:3941292-3943932"
     min_orf_aa: 180
   CHI1:
     query_id: g18077.t1

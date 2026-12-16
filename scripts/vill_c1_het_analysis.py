@@ -6,6 +6,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -16,11 +17,18 @@ _DEFAULT_VCF_DIR = REPO_ROOT / "results/variants_pigment_trio/candidate_genes_la
 # summaries before csq finishes, set VCF to .../candidate_genes_lasius.filtered.vcf.gz
 VCF_DIR = os.environ.get("VCF_DIR", str(_DEFAULT_VCF_DIR))
 VCF = os.environ.get("VCF", f"{VCF_DIR}/candidate_genes_lasius.csq.vcf.gz")
-REGION = "chrom6:3916602-3919212"
+# Per-copy GFF intervals (lasius tandem C1); also support a spanning REGION for legacy calls.
+REGION_COPY1 = "chrom6:3916602-3919212"  # g18066 / C. lasius copy 1
+REGION_COPY2 = "chrom6:3941292-3943932"  # g18067 / C. lasius copy 2
+REGION = os.environ.get("REGION", REGION_COPY1)
+REGIONS = {
+    "lasius_copy1": REGION_COPY1,
+    "lasius_copy2": REGION_COPY2,
+}
 
 # Samples in the pigment-trio joint VCF (mapped to lasius)
 SAMPLES = [
-    "SRR18516535",  # C. lasius (1x C1)
+    "SRR18516535",  # C. lasius (2x tandem C1)
     "SRR18516557",  # C. bracteatus (3x C1)
     "SRR18516550",  # C. villosissimus
 ]
@@ -30,7 +38,7 @@ NAMES = {
     "SRR18516550": "vill",
 }
 COPY_N = {
-    "lasius": "1x",
+    "lasius": "2x",
     "brac": "3x",
     "vill": "?",
 }
@@ -109,12 +117,12 @@ def label(sample: str) -> str:
     return f"{name} ({COPY_N[name]})"
 
 
-def main() -> None:
-    header = subprocess.check_output(["bcftools", "view", "-h", VCF, "-r", REGION], text=True)
+def summarize_region(region: str, title: str) -> None:
+    header = subprocess.check_output(["bcftools", "view", "-h", VCF, "-r", region], text=True)
     sample_cols = header.strip().split("\n")[-1].split("\t")[9:]
     idx = {s: 9 + sample_cols.index(s) for s in SAMPLES}
 
-    body = subprocess.check_output(["bcftools", "view", "-r", REGION, VCF], text=True)
+    body = subprocess.check_output(["bcftools", "view", "-r", region, VCF], text=True)
     lines = [ln for ln in body.splitlines() if not ln.startswith("#")]
 
     counts = {s: Counter() for s in SAMPLES}
@@ -134,20 +142,20 @@ def main() -> None:
                 ref_d, alt_d, af = parse_ad(cols[idx[s]])
                 het_sites[s].append((pos, ref, alt, ref_d, alt_d, af, bcsq))
 
-        region = "other"
+        feature = "other"
         if bcsq:
             cons = bcsq[0]["consequence"]
             if cons.startswith("intron"):
-                region = "intron"
+                feature = "intron"
             elif cons.startswith(("missense", "synonymous", "stop", "start", "frameshift", "inframe")):
-                region = "coding"
+                feature = "coding"
                 coding_rows.append((pos, ref, alt, bcsq[0], gts))
             elif cons.startswith(("5_prime", "3_prime", "upstream", "downstream")):
-                region = "regulatory"
+                feature = "regulatory"
         for s in SAMPLES:
-            region_counts[s][(region, gts[s])] += 1
+            region_counts[s][(feature, gts[s])] += 1
 
-    print("=== C1 locus het comparison (pigment trio VCF, chrom6:3916602-3919212) ===")
+    print(f"=== {title} (pigment trio VCF, {region}) ===")
     print(f"VCF: {VCF}")
     print(PULV_NOTE + ".")
     print(f"Total variant sites: {len(lines)}")
@@ -248,6 +256,15 @@ def main() -> None:
             if gts[s] == "het" and gts[las] == "hom_ref"
         ]
         print(f"{label(s):18} {len(sig)} sites")
+    print()
+
+
+def main() -> None:
+    if not Path(VCF).exists():
+        print(f"Missing VCF: {VCF}", file=sys.stderr)
+        sys.exit(1)
+    summarize_region(REGIONS["lasius_copy1"], "C1 lasius copy 1 (g18066)")
+    summarize_region(REGIONS["lasius_copy2"], "C1 lasius copy 2 (g18067)")
 
 
 if __name__ == "__main__":
