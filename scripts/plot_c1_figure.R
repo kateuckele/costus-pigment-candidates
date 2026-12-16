@@ -110,17 +110,17 @@ classify_state <- function(residue, las_res, brac_res, pulv_res) {
 pulv_id <- grep("pulverulentus", names(aln), value = TRUE)[1]
 pulv_residues <- sapply(sites$aa, function(a) residue_at(pulv_id, a))
 
-# publication row order (top -> bottom)
+# publication row order (top -> bottom); display only — does not change tree topology
 block_tip_labels <- c(
   "g18066_t1_lasius.lasius.copy1",
   "g18067_t1_lasius.lasius.copy2",
+  "g26968_t1.bracteatus.copy1",
+  "g26969_t1.bracteatus.copy2",
+  "g26970_t1.bracteatus.copy3",
   "SRR18516550_villosissimus_C1_denovo.villosissimus.copy1",
   "alle_patch_C1_Chr6_copy3_t1.allenii.copy1",
   "alle_patch_C1_Chr6_copy1_t1.allenii.copy2",
   "alle_patch_C1_Chr6_copy2_t1.allenii.copy3",
-  "g26968_t1.bracteatus.copy1",
-  "g26969_t1.bracteatus.copy2",
-  "g26970_t1.bracteatus.copy3",
   "g16951_t1.pulverulentus.copy1"
 )
 block_rows <- do.call(
@@ -233,21 +233,54 @@ pulv_tip <- tip_labels[[pulv_id]]
 tree <- root(tree, outgroup = which(tree$tip.label == pulv_tip), resolve.root = TRUE)
 tree_viz <- balance_sister_tip_lengths(tree)
 
+# Force tip display order to match panel B without changing topology/support.
+# (Rotation alone cannot place lasius c1/c2 then bracteatus given current topology.)
+display_top_to_bottom <- unname(tip_labels[block_tip_labels])
+plot_tree_forced_tip_order <- function(tr, tip_order_tb, edge.width = 1.5, cex = 0.75) {
+  n <- Ntip(tr)
+  stopifnot(setequal(tr$tip.label, tip_order_tb))
+  xx <- node.depth.edgelength(tr)
+  yy <- numeric(n + tr$Nnode)
+  tip_y <- setNames(as.numeric(seq(from = n, to = 1)), tip_order_tb) # top = highest y
+  yy[seq_len(n)] <- unname(tip_y[tr$tip.label])
+  for (node in seq.int(from = n + tr$Nnode, to = n + 1L, by = -1L)) {
+    kids <- tr$edge[tr$edge[, 1] == node, 2]
+    yy[node] <- mean(yy[kids])
+  }
+  label_pad <- max(xx) * 0.04
+  # Generous right margin for tip labels (strwidth needs an open device)
+  xlim <- c(0, max(xx) * 2.6)
+  plot(
+    NA,
+    xlim = xlim,
+    ylim = c(0.5, n + 0.5),
+    xlab = "",
+    ylab = "",
+    axes = FALSE,
+    xaxs = "i",
+    yaxs = "i"
+  )
+  for (i in seq_len(nrow(tr$edge))) {
+    parent <- tr$edge[i, 1]
+    child <- tr$edge[i, 2]
+    segments(xx[parent], yy[parent], xx[parent], yy[child], lwd = edge.width)
+    segments(xx[parent], yy[child], xx[child], yy[child], lwd = edge.width)
+  }
+  text(
+    xx[seq_len(n)] + label_pad * 0.25,
+    yy[seq_len(n)],
+    labels = tr$tip.label,
+    pos = 4,
+    cex = cex,
+    font = 1,
+    offset = 0.1
+  )
+}
+
 tree_png <- tempfile(fileext = ".png")
 png(tree_png, width = 1400, height = 1700, res = 300, bg = "white")
 par(mar = c(0.2, 0.2, 0.2, 0.2), family = "Helvetica")
-plot.phylo(
-  tree_viz,
-  type = "phylogram",
-  direction = "rightwards",
-  show.tip.label = TRUE,
-  tip.color = "black",
-  edge.width = 1.5,
-  cex = 0.75,
-  font = 1,
-  label.offset = 0.002,
-  no.margin = TRUE
-)
+plot_tree_forced_tip_order(tree_viz, display_top_to_bottom)
 title("A", adj = 0, font = 2, cex = 1.1, line = -1)
 dev.off()
 
