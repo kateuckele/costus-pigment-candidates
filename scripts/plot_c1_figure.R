@@ -58,7 +58,7 @@ for (col in seq_along(ref_aln)) {
 tip_labels <- c(
   "g18066_t1_lasius.lasius.copy1" = "C. lasius copy 1",
   "g18067_t1_lasius.lasius.copy2" = "C. lasius copy 2",
-  "SRR18516550_villosissimus_C1_lasius_consensus.villosissimus.copy1" = "C. villosissimus (1\u00d7)",
+  "SRR18516550_villosissimus_C1_denovo_orf7.villosissimus.copy1" = "C. villosissimus denovo (1\u00d7)",
   "alle_patch_C1_Chr6_copy3_t1.allenii.copy1" = "C. allenii copy 1",
   "alle_patch_C1_Chr6_copy1_t1.allenii.copy2" = "C. allenii copy 2",
   "alle_patch_C1_Chr6_copy2_t1.allenii.copy3" = "C. allenii copy 3",
@@ -73,19 +73,19 @@ tip_labels <- c(
 # + maize C1 (P10290) HTH boundaries transferred with +4-aa N-terminal offset.
 sites <- data.frame(
   aa = c(
-    12, 29, 37, 48, 115, 122, 125, 126, 135, 136, 152, 154, 172,
+    12, 29, 37, 48, 89, 115, 122, 125, 135, 136, 152, 154, 172,
     180, 183, 192, 202, 214, 223, 227, 228, 230, 244, 260, 277, 291
   ),
   las = c(
-    "A", "C", "N", "E", "R", "N", "R", "K", "C", "Q", "R", "L", "V",
+    "A", "C", "N", "E", "K", "R", "N", "R", "C", "Q", "R", "L", "V",
     "N", "T", "V", "M", "H", "I", "E", "T", "D", "S", "D", "W", "G"
   ),
   brac = c(
-    "A", "C", "K", "K", "S", "D", "R", "K", "G", "H", "R", "L", "V",
+    "A", "C", "K", "K", "K", "S", "D", "R", "G", "H", "R", "L", "V",
     "N", "T", "V", "M", "P", "I", "G", "A", "D", "R", "D", "W", "G"
   ),
   domain = c(
-    "N-term", "R2", "R2", "R2", "R3", "C-term", "C-term", "C-term", "C-term",
+    "N-term", "R2", "R2", "R2", "R3", "R3", "C-term", "C-term", "C-term",
     "C-term", "C-term", "C-term", "C-term", "C-term", "C-term", "C-term",
     "C-term", "C-term", "C-term", "C-term", "C-term", "C-term", "C-term",
     "C-term", "C-term", "C-term"
@@ -100,7 +100,7 @@ residue_at <- function(seq_id, aa_pos) {
 }
 
 classify_state <- function(residue, las_res, brac_res, pulv_res) {
-  if (is.na(residue)) return("U")
+  if (is.na(residue) || residue %in% c("-", "X", "?")) return("G")
   if (residue == las_res) return("L")
   if (residue == brac_res) return("B")
   if (residue == pulv_res) return("P")
@@ -114,7 +114,7 @@ pulv_residues <- sapply(sites$aa, function(a) residue_at(pulv_id, a))
 block_tip_labels <- c(
   "g18066_t1_lasius.lasius.copy1",
   "g18067_t1_lasius.lasius.copy2",
-  "SRR18516550_villosissimus_C1_lasius_consensus.villosissimus.copy1",
+  "SRR18516550_villosissimus_C1_denovo_orf7.villosissimus.copy1",
   "alle_patch_C1_Chr6_copy3_t1.allenii.copy1",
   "alle_patch_C1_Chr6_copy1_t1.allenii.copy2",
   "alle_patch_C1_Chr6_copy2_t1.allenii.copy3",
@@ -150,12 +150,13 @@ tip_order <- rev(unname(tip_labels[block_tip_labels]))
 block_rows$label <- factor(block_rows$label, levels = tip_order)
 block_rows$y <- as.numeric(block_rows$label)
 
-state_colors <- c(L = COL_LAS, B = COL_BRAC, P = COL_PULV, U = COL_UNIQ)
+state_colors <- c(L = COL_LAS, B = COL_BRAC, P = COL_PULV, U = COL_UNIQ, G = "white")
 state_labels <- c(
   L = "Lasius-like (anth\u2212)",
   B = "Brac-like (anth+)",
   P = "Pulverulentus-like",
-  U = "Copy-unique"
+  U = "Copy-unique",
+  G = "Gap / not covered"
 )
 
 block_rows$state <- factor(block_rows$state, levels = names(state_colors))
@@ -168,8 +169,17 @@ site_axis_labels <- setNames(
 
 p_block <- ggplot(block_rows, aes(x = aa, y = y, fill = state)) +
   geom_tile(color = "white", linewidth = 0.4) +
-  geom_text(aes(label = residue), size = 2.2, color = "black") +
-  scale_fill_manual(values = state_colors, labels = state_labels, name = NULL) +
+  geom_text(
+    aes(label = ifelse(state == "G" | is.na(residue) | residue == "-", "", residue)),
+    size = 2.2,
+    color = "black"
+  ) +
+  scale_fill_manual(
+    values = state_colors,
+    labels = state_labels,
+    name = NULL,
+    breaks = c("L", "B", "P", "U", "G")
+  ) +
   scale_y_continuous(
     breaks = seq_along(tip_order),
     labels = tip_order,
