@@ -248,8 +248,8 @@ plot_tree_forced_tip_order <- function(tr, tip_order_tb, edge.width = 1.5, cex =
     yy[node] <- mean(yy[kids])
   }
   label_pad <- max(xx) * 0.04
-  # Generous right margin for tip labels (strwidth needs an open device)
-  xlim <- c(0, max(xx) * 2.6)
+  # Small left pad so the root is not clipped; generous right margin for tip labels
+  xlim <- c(-0.12 * max(xx), max(xx) * 2.6)
   plot(
     NA,
     xlim = xlim,
@@ -279,7 +279,8 @@ plot_tree_forced_tip_order <- function(tr, tip_order_tb, edge.width = 1.5, cex =
 
 tree_png <- tempfile(fileext = ".png")
 png(tree_png, width = 1400, height = 1700, res = 300, bg = "white")
-par(mar = c(0.2, 0.2, 0.2, 0.2), family = "Helvetica")
+# Slight left margin so panel A root/edges are not flush-clipped
+par(mar = c(0.2, 2.0, 0.2, 0.2), family = "Helvetica")
 plot_tree_forced_tip_order(tree_viz, display_top_to_bottom)
 title("A", adj = 0, font = 2, cex = 1.1, line = -1)
 dev.off()
