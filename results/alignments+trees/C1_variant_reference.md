@@ -17,10 +17,12 @@ Pulverulentus is **not** used as a phenotypic pole in the block chart. Lasius **
 
 | File | Description |
 |------|-------------|
-| `C1_candidates.fasta` | Multi-copy protein set (includes lasius copy 1 + copy 2) |
+| `C1_candidates.fasta` | Multi-copy protein set (lasius copy 1 + copy 2; **Vill tip = MEGAHIT denovo full CDS**, 300 aa) |
 | `C1_aligned.fa` | MAFFT protein alignment (lasius copy-1 aa numbering) |
 | `C1_tree.treefile` / `C1_tree.tre` | IQ-TREE gene tree |
 | `C1_variant_summary.tsv` | Variable sites and copy-level variant classes |
+| `../orthologs_vill_denovo/vill_C1_denovo.faa` (+ `_cds.fna`) | Chosen Vill C1 tree sequence (3 exons on `ctg0002459`) |
+| `vill_C1_lasius_consensus.fa` | **Mapped** WGS consensus protein — kept for variant context only; **not** the tree tip |
 | `../figures/C1_tree_and_variant_blocks.pdf` | Publication figure (tree + polarized block chart) |
 | `../../scripts/plot_c1_figure.R` | Figure generation script |
 
@@ -41,7 +43,7 @@ Both intervals are in `config/candidate_loci.tsv`, `results/targets/candidate_ge
 - **Bracteatus:** 3 tandem C1 copies (`g26968`–`g26970`)
 - **Allenii:** 3 Liftoff/Exonerate-patched copies on Chr6 (~3.72–3.77 Mb)
 - **Pulverulentus:** 1 copy (`g16951.t1`)
-- **Villosissimus:** WGS consensus reconstructed at the **lasius copy-1** locus (g18066 interval)
+- **Villosissimus:** Tree tip is **MEGAHIT denovo full CDS** (3 exons on `ctg0002459`, **300 aa / 903 bp**; copy1-like). Figure label: *C. villosissimus* (1×) — do not append “denovo” to the tip name. Mapped WGS consensus remains in `vill_C1_lasius_consensus.fa` for variant context only (stale N126 vs denovo/VCF/consensus DNA K126).
 
 ### Near-identical / informative copy differences
 
@@ -78,7 +80,7 @@ Domain tags in the publication figure are **not** from InterProScan on the Costu
 
 ## Variable sites (complete panel)
 
-**26 amino-acid sites** vary among the ten sequences in `C1_aligned.fa` (lasius copies 1–2, vill WGS consensus, allenii copies 1–3, brac copies 1–3, pulv). All are shown in the block chart and `C1_variant_summary.tsv`.
+**25 amino-acid sites** vary among the ten sequences in `C1_aligned.fa` (lasius copies 1–2, vill denovo full CDS, allenii copies 1–3, brac copies 1–3, pulv). All are shown in the block chart and `C1_variant_summary.tsv`.
 
 ### Las/brac dimorphic sites (10)
 
@@ -118,7 +120,7 @@ Mosaic scores count lasius-like vs brac-like alleles at the **10 las/brac dimorp
 |------|-----------------|-------|
 | Lasius c1 | lasius-like | Anth− reference |
 | Lasius c2 | mosaic (~50% brac-like) | Tandem paralog; not “C1-like” biology chase |
-| Vill | brac-biased mosaic | WGS consensus at copy-1 locus |
+| Vill | brac-biased mosaic | MEGAHIT full CDS tree tip (label: *C. villosissimus* 1×) |
 | Allenii c1–c3 | mosaics | Copy-specific residues retained |
 | Brac c1–c3 | brac-like / near-brac | Anth+ pole |
 | Pulv | outgroup | Phylogeny only |
@@ -146,8 +148,9 @@ Publication figure: `results/figures/C1_tree_and_variant_blocks.pdf`
 - Lasius copy 2 is a **tandem duplicate / paralog**; do not interpret as a separate ortholog class beyond representing both copies.
 - Paralog copies are not segregating population alleles; interpret as **copy-specific sequences**.
 - Pulv used for phylogeny only; do not polarize phenotype against pulv.
-- Vill WGS consensus remains anchored to the **copy-1** interval unless a separate copy-2 reconstruction is run (`REGION=chrom6:3941292-3943932`).
+- Mapped Vill WGS consensus remains for variant context (`vill_C1_lasius_consensus.fa`); gene trees use denovo full CDS instead.
+- Denovo recovers one high-%id C1 locus (no resolved tandem copy2); see store docs on denovo vs mapped.
 
 ---
 
-*Last updated: 2026-12-15 (America/Los_Angeles) — lasius g18067 added as C1 copy 2*
+*Last updated: 2026-12-15 (America/Los_Angeles) — Vill tip = full denovo CDS (300 aa); figure label without “denovo”*

@@ -32,7 +32,8 @@ python3 scripts/vill_c1_het_analysis.py
 python3 scripts/build_vill_c1_consensus.py
 ```
 
-Consensus for trees: `results/alignments+trees/vill_C1_lasius_consensus.fa` (see `C1_variant_reference.md`).
+**Vill C1 for gene trees:** MEGAHIT denovo full CDS (3 exons) — `results/orthologs_vill_denovo/vill_C1_denovo.faa` (in `C1_candidates.fasta`; figure tip label *C. villosissimus* 1×).  
+Mapped WGS consensus (variant context only, not the tree tip): `results/alignments+trees/vill_C1_lasius_consensus.fa` (see `C1_variant_reference.md`).
 
 ## Re-running on Hummingbird (optional)
 
@@ -67,4 +68,4 @@ Scripts source `scripts/common.sh` when `config/sra_pigment_trio.txt` is present
 
 ## Relationship to ortholog workflow
 
-Ortholog extraction, MAFFT/IQ-TREE, and figure scripts do not require BAMs. They use genome/annotation inputs under `data/` (gitignored assemblies) and the committed trio VCFs/consensus when incorporating villosissimus C1.
+Ortholog extraction, MAFFT/IQ-TREE, and figure scripts do not require BAMs. They use genome/annotation inputs under `data/` (gitignored assemblies). For villosissimus C1 trees, use the denovo full CDS protein; trio VCFs/mapped consensus remain available for genotype/variant context.

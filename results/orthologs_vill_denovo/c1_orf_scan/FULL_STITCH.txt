@@ -1,0 +1,9 @@
+# Full Vill C1 exon stitch (g18066-guided)
+
+Exons on SRR18516550_ctg0002459 (+):
+- exon1 25693-25828 (136 bp)
+- exon2 26661-26790 (130 bp)
+- exon3 27772-28408 (637 bp, includes stop)
+
+CDS 903 bp → protein 300 aa. No missing N-term.
+Canonical: ../vill_C1_denovo.faa and ../vill_C1_denovo_cds.fna
